@@ -3,30 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Slides · When Does Query Expansion Help Agent Memory?</title>
+  <title>Slides: When Does Query Expansion Help Agent Memory?</title>
   <meta name="description" content="Talk slides for the SQE preprint: when does query expansion help agent memory retrieval?">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
   <style>
+    /* Same tokens as the project page (DESIGN.md); old variable names kept so slide rules stay unchanged. */
     :root {
-      --ink: #172033;
-      --muted: #5b6472;
-      --blue: #2e6f9e;
-      --blue-soft: #e8f2f8;
-      --orange: #cf7f3f;
-      --orange-soft: #fff3e8;
-      --green: #3f8f67;
-      --green-soft: #eaf7f0;
-      --line: #c9d3de;
-      --gray: #eef2f6;
-      --red: #b42318;
+      --ink: #1d2430;
+      --muted: #55606e;
+      --blue: #0e6e6b;
+      --blue-soft: #e1efee;
+      --orange: #b7791f;
+      --orange-soft: #f6ecdc;
+      --green: #0e6e6b;
+      --green-soft: #e1efee;
+      --line: #d5dbe0;
+      --gray: #eef1f3;
+      --red: #a23b2a;
       --white: #ffffff;
     }
+    h1, h2, h3, .big-number, .metric span, .tag, .footer, button { font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: "Source Serif 4", Georgia, serif;
       color: var(--ink);
-      background: #dfe5eb;
+      background: #f4f6f7;
     }
 
     .deck {
@@ -353,7 +358,7 @@
 <div class="center" style="justify-content:flex-start;text-align:left"><div>
 <h1>When Does Query Expansion<br>Help Agent Memory?</h1>
 <p class="subtitle">A Multi-Seed Study of Selective Expansion and Gate Reliability</p>
-<span class="tag">Preprint 2026 · Earlier version presented at NAFSIK 2026</span>
+<span class="tag">Preprint 2026. An earlier version was presented at NAFSIK 2026.</span>
 </div></div>
 <p class="author">Salomon Diei<br>School of Computer Science and Engineering, KOREATECH</p></section>
 <section class="slide"><h2>The talk in one minute</h2><div class="rule"></div><div class="grid-3">
@@ -430,7 +435,7 @@
 <p>Code: <a href="https://github.com/Salomondiei08/sqe-experiment">github.com/Salomondiei08/sqe-experiment</a></p>
 <p>Data: <a href="https://huggingface.co/datasets/TheReinventGuy/sqe-experiment">huggingface.co/datasets/TheReinventGuy/sqe-experiment</a></p>
 </div></div></div>
-<p class="author">Salomon Diei · salomon@koreatech.ac.kr</p><div class="footer"><span>When Does Query Expansion Help Agent Memory?</span><span>15</span></div></section>
+<p class="author">Salomon Diei, salomon@koreatech.ac.kr</p><div class="footer"><span>When Does Query Expansion Help Agent Memory?</span><span>15</span></div></section>
   </main>
   <div class="progress" id="progress"></div>
   <div class="nav" aria-label="Slide navigation">
