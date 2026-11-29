@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
 <script>/* apply a saved theme before first paint */try{const t=localStorage.getItem("sqe-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -34,10 +34,12 @@
 <main id="top" class="page">
 
 <section class="paper-header">
-  <p class="venue">Preprint, 2026</p>
+  <p class="venue">Preprint 2026</p>
   <h1>When Does Query Expansion Help Agent Memory?</h1>
   <p class="subtitle">A Multi-Seed Study of Selective Expansion and Gate Reliability</p>
-  <p class="byline"><a href="https://salomon.reinvent-labs.com" target="_blank" rel="noreferrer">Salomon Diei</a>, School of Computer Science and Engineering, KOREATECH, Cheonan, Republic of Korea.<br>An earlier version was presented at <a href="https://sites.google.com/view/nafsik?pli=1&amp;authuser=0" target="_blank" rel="noreferrer">NAFSIK 2026</a>.</p>
+  <p class="authors"><a href="https://salomon.reinvent-labs.com" target="_blank" rel="noreferrer">Salomon Diei</a></p>
+  <p class="affiliation">School of Computer Science and Engineering, KOREATECH, Cheonan, Republic of Korea</p>
+  <p class="presentation">An earlier version was presented at <a href="https://sites.google.com/view/nafsik?pli=1&amp;authuser=0" target="_blank" rel="noreferrer">NAFSIK 2026</a></p>
   <div class="paper-links" aria-label="Research links">
     <a class="link-button primary" href="./assets/sqe-paper.pdf" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Paper</a>
     <a class="link-button" href="https://github.com/Salomondiei08/sqe-experiment" target="_blank" rel="noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 16-4-4 4-4M16 8l4 4-4 4M14 4l-4 16"/></svg>Code</a>
@@ -45,20 +47,7 @@
     <a class="link-button" href="./talk/" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Talk slides</a>
     <a class="link-button" href="#bibtex"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h4v4H7zM7 11c0 3-1 5-3 6M15 7h4v4h-4zM15 11c0 3-1 5-3 6"/></svg>BibTeX</a>
   </div>
-<figure class="gate-chart">
-    <svg viewBox="0 0 760 252" role="img" aria-labelledby="gate-chart-title"><title id="gate-chart-title">Seed 42 queries by dense top-1 score: 230 fall below the threshold 0.65 and are expanded, 270 are above it and keep the dense result.</title>
-      <rect class="bar-exp" x="30.5" y="188.50" width="99" height="1.50"/><rect class="bar-exp" x="130.5" y="178.80" width="99" height="11.20"/><rect class="bar-exp" x="230.5" y="148.70" width="99" height="41.30"/><rect class="bar-exp" x="330.5" y="95.50" width="39" height="94.50"/><rect class="bar-exp" x="370.5" y="83.25" width="39" height="106.75"/><rect class="bar-exp" x="410.5" y="53.50" width="19" height="136.50"/><rect class="bar-kept" x="430.5" y="32.50" width="19" height="157.50"/><rect class="bar-kept" x="450.5" y="76.25" width="39" height="113.75"/><rect class="bar-kept" x="490.5" y="97.25" width="39" height="92.75"/><rect class="bar-kept" x="530.5" y="130.50" width="99" height="59.50"/><rect class="bar-kept" x="630.5" y="174.60" width="99" height="15.40"/>
-      <line class="axis" x1="30" y1="190.5" x2="730" y2="190.5"/>
-      <line class="tau" x1="430" y1="22" x2="430" y2="196"/>
-      <text class="tau-label" x="438" y="18">τ = 0.65</text>
-      <text class="side-label side-exp" x="400" y="70" text-anchor="end">230 expanded</text>
-      <text class="side-label side-kept" x="470" y="70">270 kept</text>
-      <text x="130" y="208" text-anchor="middle">0.50</text><text x="330" y="208" text-anchor="middle">0.60</text><text x="530" y="208" text-anchor="middle">0.70</text><text x="730" y="208" text-anchor="end">0.80</text>
-      <text x="380" y="248" text-anchor="middle">Dense top-1 score</text>
-    </svg>
-    <figcaption><b>The gate, on seed 42.</b> Each bar is a score range; its area is the number of queries that land there. Queries left of τ get LLM expansion, queries right of it return the dense list. Counts come from the released threshold sweep.</figcaption>
-  </figure>
-  <p class="tldr"><strong>TL;DR</strong> Expanding only low-confidence queries halves the cost of LLM query expansion for agent memory with no loss in Recall@5, but the confidence gate picks queries no better than chance. Gating, not expansion, is the open problem.</p>
+<p class="tldr"><strong>TL;DR</strong> Expanding only low-confidence queries halves the cost of LLM query expansion for agent memory with no loss in Recall@5, but the confidence gate picks queries no better than chance. Gating, not expansion, is the open problem.</p>
 </section>
 
 <figure class="teaser"><a href="./assets/method_overview.png" target="_blank"><img src="./assets/method_overview.png" width="1726" height="778" alt="SQE retrieval flow: dense retrieval first; queries whose top-1 score is below the threshold are expanded into trace probes and paraphrases, searched against the same index, and fused with reciprocal rank fusion."></a><figcaption><b>Figure 1.</b> SQE retrieval flow. Dense retrieval runs first; confident queries return the dense list unchanged. Queries whose top-1 score falls below τ are expanded into two hypothetical trace probes (searched with dense and BM25) and two paraphrases (searched with dense only), all against the same unchanged index. The original dense list and the five probe lists are fused with RRF.</figcaption></figure>
@@ -127,14 +116,27 @@
 <section id="gate" class="paper-section">
   <h2>Why the gate fails</h2>
   <p class="section-intro">The top-1 score finds hard queries, but not the ones expansion can fix.</p>
+  <figure class="gate-chart">
+    <svg viewBox="0 0 760 252" role="img" aria-labelledby="gate-chart-title"><title id="gate-chart-title">Seed 42 queries by dense top-1 score: 230 fall below the threshold 0.65 and are expanded, 270 are above it and keep the dense result.</title>
+      <rect class="bar-exp" x="30.5" y="188.50" width="99" height="1.50"/><rect class="bar-exp" x="130.5" y="178.80" width="99" height="11.20"/><rect class="bar-exp" x="230.5" y="148.70" width="99" height="41.30"/><rect class="bar-exp" x="330.5" y="95.50" width="39" height="94.50"/><rect class="bar-exp" x="370.5" y="83.25" width="39" height="106.75"/><rect class="bar-exp" x="410.5" y="53.50" width="19" height="136.50"/><rect class="bar-kept" x="430.5" y="32.50" width="19" height="157.50"/><rect class="bar-kept" x="450.5" y="76.25" width="39" height="113.75"/><rect class="bar-kept" x="490.5" y="97.25" width="39" height="92.75"/><rect class="bar-kept" x="530.5" y="130.50" width="99" height="59.50"/><rect class="bar-kept" x="630.5" y="174.60" width="99" height="15.40"/>
+      <line class="axis" x1="30" y1="190.5" x2="730" y2="190.5"/>
+      <line class="tau" x1="430" y1="22" x2="430" y2="196"/>
+      <text class="tau-label" x="438" y="18">τ = 0.65</text>
+      <text class="side-label side-exp" x="400" y="70" text-anchor="end">230 expanded</text>
+      <text class="side-label side-kept" x="470" y="70">270 kept</text>
+      <text x="130" y="208" text-anchor="middle">0.50</text><text x="330" y="208" text-anchor="middle">0.60</text><text x="530" y="208" text-anchor="middle">0.70</text><text x="730" y="208" text-anchor="end">0.80</text>
+      <text x="380" y="248" text-anchor="middle">Dense top-1 score</text>
+    </svg>
+    <figcaption><b>Figure 4.</b> The gate on seed 42. Each bar is a score range; its area is the number of queries that land there. Queries left of τ get LLM expansion, queries right of it return the dense list. Counts come from the released threshold sweep.</figcaption>
+  </figure>
   <div class="gate-cards">
     <article><p class="big-number">61.7%<span> vs. 75.9%</span></p><h3>Low confidence marks hard queries, not fixable ones</h3><p>On seed 42, expanded queries reach 61.7% Recall@5 and non-expanded ones 75.9%. Expansion does not reliably repair the hard ones.</p></article>
     <article><p class="big-number">2.2<span> pts</span></p><h3>The threshold barely matters</h3><p>Recall@5 stays within a 2.2-point band while the expansion rate goes from 0% to 100%. Leave-one-seed-out threshold selection gives +0.6 points over dense (CI [−0.1, +1.3]); BM25-agreement variants do not close the gap.</p></article>
     <article><p class="big-number">5.3%<span> help, 4.2% hurt</span></p><h3>There is little headroom for any gate</h3><p>An oracle that expands exactly the queries expansion helps reaches 73.5% Recall@5 against 68.2% for dense. The remaining 90% of queries have the same outcome either way.</p></article>
   </div>
   <div class="figure-grid">
-    <figure><a href="./assets/threshold_sweep.png" target="_blank"><img src="./assets/threshold_sweep.png" width="1017" height="555" alt="Recall@5 and expansion rate across gate thresholds on seed 42" loading="lazy"></a><figcaption><b>Figure 4.</b> Post-hoc threshold sweep on seed 42. Recall@5 (line) varies by about 2 points while the fraction of expanded queries (shaded) spans 0–100%.</figcaption></figure>
-    <figure><a href="./assets/gate_headroom.png" target="_blank"><img src="./assets/gate_headroom.png" width="913" height="604" alt="Held-out oracle headroom compared with dense retrieval and always expanding" loading="lazy"></a><figcaption><b>Figure 5.</b> Held-out oracle headroom. Even a perfect per-query gate gains about 5 points over dense retrieval; always expanding gains about 1.</figcaption></figure>
+    <figure><a href="./assets/threshold_sweep.png" target="_blank"><img src="./assets/threshold_sweep.png" width="1017" height="555" alt="Recall@5 and expansion rate across gate thresholds on seed 42" loading="lazy"></a><figcaption><b>Figure 5.</b> Post-hoc threshold sweep on seed 42. Recall@5 (line) varies by about 2 points while the fraction of expanded queries (shaded) spans 0–100%.</figcaption></figure>
+    <figure><a href="./assets/gate_headroom.png" target="_blank"><img src="./assets/gate_headroom.png" width="913" height="604" alt="Held-out oracle headroom compared with dense retrieval and always expanding" loading="lazy"></a><figcaption><b>Figure 6.</b> Held-out oracle headroom. Even a perfect per-query gate gains about 5 points over dense retrieval; always expanding gains about 1.</figcaption></figure>
   </div>
 </section>
 
