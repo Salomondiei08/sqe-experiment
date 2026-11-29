@@ -84,11 +84,26 @@ def paired_bootstrap(deltas, n_samples, seed):
     samples.sort()
     ci_low = percentile(samples, 0.025)
     ci_high = percentile(samples, 0.975)
+    # Two-sided: double the tail on the far side of zero from the observed delta.
     if observed >= 0:
-        p = sum(1 for x in samples if x <= 0.0) / n_samples
+        tail = sum(1 for x in samples if x <= 0.0) / n_samples
     else:
-        p = sum(1 for x in samples if x >= 0.0) / n_samples
-    return observed, ci_low, ci_high, p
+        tail = sum(1 for x in samples if x >= 0.0) / n_samples
+    return observed, ci_low, ci_high, min(1.0, 2.0 * tail)
+
+
+def holm_adjust(p_values):
+    """Holm step-down adjustment across the family of baseline contrasts."""
+    order = sorted(range(len(p_values)), key=lambda i: p_values[i])
+    adjusted = [0.0] * len(p_values)
+    running = 0.0
+    for rank, i in enumerate(order):
+        running = max(running, min(1.0, (len(p_values) - rank) * p_values[i]))
+        adjusted[i] = running
+    return adjusted
+
+
+assert [round(p, 6) for p in holm_adjust([0.01, 0.04, 0.03])] == [0.03, 0.06, 0.06]
 
 
 def fmt_pct(value, signed=False):
@@ -128,9 +143,9 @@ def collect_pairs(root, seeds, baseline_file, seed_family):
 
 def write_latex(path, rows):
     lines = [
-        r"\begin{tabular}{lrrrr}",
+        r"\begin{tabular}{lrrrrr}",
         r"\toprule",
-        r"Baseline & Queries & $\Delta$R@5 & 95\% CI & Bootstrap $p$ \\",
+        r"Baseline & Queries & $\Delta$R@5 & 95\% CI & $p$ & Holm $p$ \\",
         r"\midrule",
     ]
     for row in rows:
@@ -138,7 +153,7 @@ def write_latex(path, rows):
             f"{row['baseline']} & {row['n_queries']} & "
             f"{fmt_pct(row['delta'], signed=True)} & "
             f"[{fmt_pct(row['ci_low'], signed=True)}, {fmt_pct(row['ci_high'], signed=True)}] & "
-            f"{row['p_value']:.3f} \\\\"
+            f"{row['p_value']:.3f} & {row['p_holm']:.3f} \\\\"
         )
     lines.extend([r"\bottomrule", r"\end{tabular}", ""])
     path.write_text("\n".join(lines))
@@ -169,8 +184,11 @@ def main(args):
                 "p_value": p_value,
             }
         )
+    for row, p_holm in zip(rows, holm_adjust([r["p_value"] for r in rows])):
+        row["p_holm"] = p_holm
 
     report = {
+        "p_value_definition": "two-sided paired bootstrap; p_holm is Holm-adjusted across the listed baselines",
         "seeds": seeds,
         "seed_family": args.seed_family,
         "metric": f"Recall@{args.k}",

@@ -207,9 +207,10 @@ gate is the key control: it separates the value of \emph{expanding some
 queries} from the value of \emph{choosing which ones}.
 
 \paragraph{Metrics and inference.} We report Recall@$\{1,5,10\}$ and
-provider-reported tokens and latency. Uncertainty uses paired bootstrap over
-query rows. These intervals pool queries across seeds and are not corrected for
-multiple comparisons, so we treat them as descriptive (\cref{sec:limits}).
+provider-reported tokens and latency. Uncertainty uses a two-sided paired
+bootstrap over query rows, with Holm correction across the six baseline
+contrasts. The intervals pool queries across seeds, so we treat them as
+descriptive (\cref{sec:limits}).
 
 \section{Results}
 \label{sec:results}
@@ -226,7 +227,8 @@ multiple comparisons, so we treat them as descriptive (\cref{sec:limits}).
 
 \begin{table}[t]
   \caption{Paired bootstrap of \sqe{} minus each baseline, Recall@5 points,
-  pooled over 4,000 query rows. $p=0.000$ denotes $p<0.001$.}
+  pooled over 4,000 query rows. $p$ is two-sided; Holm $p$ corrects for the six
+  contrasts. $p=0.000$ denotes $p<0.001$.}
   \label{tab:paired}
   \centering
   \small
@@ -334,8 +336,9 @@ tasks~\cite{jimenez2024swebench}.
 
 \paragraph{Statistics.} Bootstrap intervals pool queries across seeds, but the
 seeds share about 30\% of their memories and some targets, so the 4,000 rows
-are not independent and the intervals are likely too narrow. No multiplicity
-correction is applied. A confirmatory study
+are not independent and the intervals are likely too narrow. After Holm
+correction the gain over Dense-Only is no longer significant ($p=0.092$).
+A confirmatory study
 should pre-register one contrast and use seed- or task-clustered inference.
 
 \paragraph{Scope.} One embedder, one generator, one trace source, and one
