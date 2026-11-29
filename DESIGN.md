@@ -1,10 +1,10 @@
 ---
 name: SQE project page
 colors:
-  bg: "#F4F6F7"
-  surface: "#FFFFFF"
-  ink: "#1D2430"
-  muted: "#55606E"
+  bg: "#FFFFFF"
+  surface: "#F5F6F7"
+  ink: "#222831"
+  muted: "#5A6470"
   teal: "#0E6E6B"
   amber: "#B7791F"
   amber-ink: "#8A5A12"
@@ -21,31 +21,30 @@ colors:
   dark-rule: "#2A333D"
 typography:
   heading:
-    fontFamily: Schibsted Grotesk
-    fontWeight: 700
-  h1:
-    fontFamily: Schibsted Grotesk
-    fontSize: 3.75rem
-    fontWeight: 700
-    lineHeight: 1.04
-    letterSpacing: -0.025em
-  h2:
-    fontFamily: Schibsted Grotesk
-    fontSize: 2.25rem
-    fontWeight: 700
-    lineHeight: 1.15
-  h3:
-    fontFamily: Schibsted Grotesk
-    fontSize: 1.3rem
+    fontFamily: Noto Sans
     fontWeight: 600
-    lineHeight: 1.3
+  h1:
+    fontFamily: Noto Sans
+    fontSize: 3rem
+    fontWeight: 600
+    lineHeight: 1.15
+  h2:
+    fontFamily: Noto Sans
+    fontSize: 2rem
+    fontWeight: 600
+    lineHeight: 1.2
+  h3:
+    fontFamily: Noto Sans
+    fontSize: 1.15rem
+    fontWeight: 600
+    lineHeight: 1.35
   body:
-    fontFamily: Source Serif 4
-    fontSize: 1.0625rem
+    fontFamily: Noto Sans
+    fontSize: 1rem
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.65
   caption:
-    fontFamily: Source Serif 4
+    fontFamily: Noto Sans
     fontSize: 0.875rem
     lineHeight: 1.55
 rounded:
@@ -54,13 +53,13 @@ rounded:
 spacing:
   gutter: 16px
   section: 72px
-  max-width: 1040px
-  reading-width: 720px
+  max-width: 1000px
+  reading-width: 760px
 components:
   button-primary:
-    backgroundColor: "{colors.teal}"
+    backgroundColor: "#363636"
     textColor: "#FFFFFF"
-    rounded: "{rounded.md}"
+    rounded: "999px"
     height: 44px
   button-secondary:
     backgroundColor: "{colors.surface}"
@@ -74,32 +73,34 @@ components:
 
 ## Overview
 
-Project page and talk slides for the SQE paper, *When Does Query Expansion Help Agent Memory?* The visual idea comes from the paper's own mechanism. A gate at τ = 0.65 splits queries into expanded ones (teal) and ones kept as dense retrieval (grey). The hero is that split on seed 42, drawn from the released threshold sweep. It is the one bold element on the page, and everything else stays quiet.
+Project page and talk slides for the SQE paper, *When Does Query Expansion Help Agent Memory?* The page follows the standard academic project-page layout: centered title, authors and affiliation, dark pill-shaped link buttons (Paper, Code, Dataset, Talk slides, BibTeX), a teaser figure, and a narrow centered abstract. Colour carries meaning only: teal is SQE and expanded queries, amber is the gate.
+
+Rejected direction (2026-11-30): a left-aligned editorial layout with Schibsted Grotesk and Source Serif 4 and a hero histogram. The author found it ugly and unlike a paper site. The histogram now sits in the gate section as Figure 4.
 
 ## Colors
 
-Teal means SQE and expanded queries. Amber means the gate: the τ line, the random-gate control and the "gate" findings. Brick marks losses only. Grey (`kept`) marks baselines and queries left alone. Use `amber-ink` whenever amber is text on the light background, because plain amber fails AA there. Dark mode uses its own tuned values and is not an inversion.
+Teal means SQE and expanded queries. Amber means the gate: the τ line, the random-gate control and the gate findings. Brick marks losses only. Grey (`kept`) marks baselines and queries left alone. Use `amber-ink` when amber is text on white, because plain amber fails AA there. Dark mode has its own tuned values.
 
 ## Typography
 
-Schibsted Grotesk for headings, labels, buttons, tables and chart text. Source Serif 4 for reading text, so the abstract and findings read like the paper. No all-caps labels and no eyebrow text above headings.
+Noto Sans for everything, as on most paper project pages. Title 600 weight, centered. Section headings centered. Abstract justified in a 760px column. No all-caps labels.
 
 ## Layout
 
-Left-aligned, max width 1040px, reading width 720px. Sections open with a 2px ink rule above the heading. Findings are columns with a coloured top rule, not boxed cards. Numbered markers appear only for the four method steps, because they are a real sequence.
+Centered title block, max width 1000px, reading width 760px. Section headings are centered with no rules. Findings are columns with a coloured top rule. Numbered markers appear only for the four method steps, because they are a real sequence.
 
 ## Elevation & Depth
 
-Flat. No shadows. Depth comes from surface vs background and 1px rules.
+Flat. No shadows. Light grey surfaces for the TL;DR, panels and BibTeX.
 
 ## Shapes
 
-8px radius on panels, figures and buttons. 4px on inputs and small controls. Bars in charts are nearly square (2px).
+Pill buttons (999px). 8px radius on panels and figures. 4px on inputs.
 
 ## Components
 
-Primary button: teal fill, white text (near-black text in dark mode). Secondary: surface fill, rule border, teal on hover. Theme toggle: 44px square button in the header that remembers the choice. Gate chart: inline SVG whose text sizes are raised on phones.
+Link buttons: dark grey pills (#363636) with white text and an icon; light pills in dark mode. Theme toggle: 44px button in the header. BibTeX: light grey box with a Copy button. Gate chart: inline SVG, text enlarged on phones.
 
 ## Do's and Don'ts
 
-Do keep every number traceable to a released file. Do keep tap targets at least 44px. Do keep the page and the slides on these tokens. Don't add a second accent colour. Don't use middle-dot meta strings, arrows in link text or all-caps labels. Don't put tinted cards around every block.
+Do keep every number traceable to a released file. Do keep tap targets at least 44px. Do keep the page and slides on these tokens. Don't go back to the left-aligned editorial layout. Don't use middle-dot meta strings, arrows in link text or all-caps labels.
