@@ -130,15 +130,32 @@ fixed and change only the query side.
 
 \paragraph{Query expansion with generated text.}
 HyDE embeds a generated hypothetical document for zero-shot dense
-retrieval~\cite{gao2023hyde}. EAR expands and reranks candidate
+retrieval~\cite{gao2023hyde}, and Query2doc appends a generated pseudo-document
+to the query~\cite{wang2023query2doc}. EAR expands and reranks candidate
 queries~\cite{chuang2023ear}, and HyQE ranks contexts with hypothetical query
 embeddings~\cite{zhou2024hyqe}. Later analysis shows that hypothetical-document
 gains can partly reflect knowledge leakage from the generator~\cite{yoon2025hypothetical}.
-\sqe{} differs in its expansion unit (execution traces) and its explicit
-generation gate; our results suggest the gate is the weakest component.
+\sqe{} differs in its expansion unit (execution traces); we do not compare
+against Query2doc or pseudo-relevance feedback.
+
+\paragraph{Selective expansion and query performance prediction.}
+Deciding per query whether to expand is an old idea. Query clarity predicts
+retrieval quality without relevance labels~\cite{cronentownsend2002predicting},
+and was used to apply pseudo-relevance feedback only where it is expected to
+help~\cite{cronentownsend2004selective}. \citet{amati2004difficulty} found that
+query-difficulty predictors make expansion more robust when applied
+selectively. \sqe{}'s gate is the simplest such predictor, a raw top-1 cosine
+score, and we do not compare it with established predictors. Adaptive retrieval
+for LLMs makes a similar decision: Self-RAG learns when to
+retrieve~\cite{asai2024selfrag}, Adaptive-RAG routes questions by predicted
+complexity~\cite{jeong2024adaptiverag}, and FLARE retrieves when generation
+confidence drops~\cite{jiang2023flare}. These methods gate retrieval itself;
+\sqe{} always retrieves and gates only the query rewriting.
 
 \paragraph{Agent memory and software agents.}
-AMA-Bench and MemoryAgentBench evaluate memory over long-horizon and incremental
+LoCoMo and LongMemEval evaluate long-term conversational memory of LLM
+agents and assistants~\cite{maharana2024locomo,wu2025longmemeval}. AMA-Bench
+and MemoryAgentBench evaluate memory over long-horizon and incremental
 multi-turn interaction~\cite{zhao2026amabench,hu2025memae}. SWE-bench measures
 whether an agent resolves real issues~\cite{jimenez2024swebench}, and SWE-smith
 provides large-scale agent trajectories~\cite{yang2025swesmith}. Our benchmark
