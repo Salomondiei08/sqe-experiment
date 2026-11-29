@@ -76,3 +76,21 @@ loadData().catch((error) => {
     '<p class="data-note">The released result file could not be loaded in this preview. Use the repository links below to inspect the source JSON.</p>';
   console.error(error);
 });
+
+// Theme toggle: follows the system until the visitor picks one; the pick is remembered when storage allows.
+const themeButton = document.querySelector("#theme-toggle");
+function currentTheme() {
+  return document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+}
+function syncThemeButton() {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  themeButton.setAttribute("aria-label", `Switch to ${next} theme`);
+  document.documentElement.dataset.theme = currentTheme();
+}
+themeButton.addEventListener("click", () => {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("sqe-theme", next); } catch {}
+  syncThemeButton();
+});
+syncThemeButton();
