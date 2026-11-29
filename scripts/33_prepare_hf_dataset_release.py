@@ -77,8 +77,8 @@ pretty_name: SQE Retrieval Benchmark Package
 
 # SQE Retrieval Benchmark Package
 
-This dataset package supports the paper draft *Selective Query-Side Expansion
-for Agent Memory Retrieval: A Multi-Seed Study of Cost and Gate Reliability*.
+This dataset package supports the paper draft *When Does Query Expansion Help Agent Memory?
+A Multi-Seed Study of Selective Expansion and Gate Reliability*.
 
 ## Contents
 

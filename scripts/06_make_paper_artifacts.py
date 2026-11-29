@@ -1156,7 +1156,7 @@ def write_main_tex(summaries, error_analysis, measured_token_runs):
 \renewcommand{{\arraystretch}}{{1.08}}
 \emergencystretch=1em
 
-\title{{Selective Query-Side Expansion for Agent Memory Retrieval:\\A Multi-Seed Study of Cost and Gate Reliability}}
+\title{{When Does Query Expansion Help Agent Memory?\\A Multi-Seed Study of Selective Expansion and Gate Reliability}}
 \author{{Salomon DIEI\\School of Computer Science and Engineering, KOREATECH\\\texttt{{salomon@koreatech.ac.kr}}}}
 \date{{}}
 
