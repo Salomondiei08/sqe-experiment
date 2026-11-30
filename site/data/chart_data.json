@@ -1,0 +1,187 @@
+{
+ "source": {
+  "tokens": "results/seed42/full_report_v2.json#measured_token_runs",
+  "sweep": "results/seed42/full_report_v2.json#threshold_sweep",
+  "headroom": "results/gate_calibration/gate_headroom_diagnostics.json",
+  "paired": "results/multiseed/multiseed_paired_tests.json"
+ },
+ "tokens_per_query": {
+  "Dense-Only": 0.0,
+  "Always-Expand": 899.254,
+  "Paraphrases-Only": 131.64,
+  "Random-Gated-Expansion": 423.882,
+  "Selective-QE": 405.09,
+  "HyDE-Traces-Only": 758.2
+ },
+ "threshold_sweep": [
+  {
+   "threshold": 0.45,
+   "recall5": 0.698,
+   "expanded": 0.0
+  },
+  {
+   "threshold": 0.5,
+   "recall5": 0.7,
+   "expanded": 0.002
+  },
+  {
+   "threshold": 0.55,
+   "recall5": 0.7,
+   "expanded": 0.034
+  },
+  {
+   "threshold": 0.6,
+   "recall5": 0.7,
+   "expanded": 0.152
+  },
+  {
+   "threshold": 0.62,
+   "recall5": 0.702,
+   "expanded": 0.26
+  },
+  {
+   "threshold": 0.64,
+   "recall5": 0.696,
+   "expanded": 0.382
+  },
+  {
+   "threshold": 0.65,
+   "recall5": 0.694,
+   "expanded": 0.46
+  },
+  {
+   "threshold": 0.66,
+   "recall5": 0.698,
+   "expanded": 0.55
+  },
+  {
+   "threshold": 0.68,
+   "recall5": 0.69,
+   "expanded": 0.68
+  },
+  {
+   "threshold": 0.7,
+   "recall5": 0.692,
+   "expanded": 0.786
+  },
+  {
+   "threshold": 0.75,
+   "recall5": 0.68,
+   "expanded": 0.956
+  },
+  {
+   "threshold": 0.8,
+   "recall5": 0.68,
+   "expanded": 1.0
+  }
+ ],
+ "headroom": [
+  {
+   "seed": 42,
+   "dense": 0.704,
+   "always": 0.7,
+   "oracle": 0.748
+  },
+  {
+   "seed": 43,
+   "dense": 0.636,
+   "always": 0.636,
+   "oracle": 0.68
+  },
+  {
+   "seed": 44,
+   "dense": 0.692,
+   "always": 0.72,
+   "oracle": 0.764
+  },
+  {
+   "seed": 45,
+   "dense": 0.696,
+   "always": 0.736,
+   "oracle": 0.76
+  },
+  {
+   "seed": 46,
+   "dense": 0.712,
+   "always": 0.724,
+   "oracle": 0.756
+  },
+  {
+   "seed": 47,
+   "dense": 0.684,
+   "always": 0.68,
+   "oracle": 0.736
+  },
+  {
+   "seed": 48,
+   "dense": 0.692,
+   "always": 0.688,
+   "oracle": 0.74
+  },
+  {
+   "seed": 49,
+   "dense": 0.636,
+   "always": 0.66,
+   "oracle": 0.692
+  }
+ ],
+ "paired_tests": {
+  "p_value_definition": "two-sided paired bootstrap; p_holm is Holm-adjusted across the listed baselines",
+  "rows": [
+   {
+    "baseline": "Dense-Only",
+    "n_queries": 4000,
+    "delta": 0.00875,
+    "ci_low": 0.001,
+    "ci_high": 0.0165,
+    "p_value": 0.0308,
+    "p_holm": 0.09240000000000001
+   },
+   {
+    "baseline": "Hybrid-RRF",
+    "n_queries": 4000,
+    "delta": 0.0585,
+    "ci_low": 0.0475,
+    "ci_high": 0.06975,
+    "p_value": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "baseline": "Always-Expand",
+    "n_queries": 4000,
+    "delta": 0.0015,
+    "ci_low": -0.00425,
+    "ci_high": 0.00725,
+    "p_value": 0.6296,
+    "p_holm": 0.6296
+   },
+   {
+    "baseline": "Random-Gated-Expansion",
+    "n_queries": 4000,
+    "delta": 0.00475,
+    "ci_low": -0.00175,
+    "ci_high": 0.0115,
+    "p_value": 0.17,
+    "p_holm": 0.34
+   },
+   {
+    "baseline": "Paraphrases-Only",
+    "n_queries": 4000,
+    "delta": 0.01125,
+    "ci_low": 0.003,
+    "ci_high": 0.0195,
+    "p_value": 0.0104,
+    "p_holm": 0.0416
+   },
+   {
+    "baseline": "HyDE-Traces-Only",
+    "n_queries": 4000,
+    "delta": 0.05625,
+    "ci_low": 0.04674375,
+    "ci_high": 0.066,
+    "p_value": 0.0,
+    "p_holm": 0.0
+   }
+  ]
+ }
+}
