@@ -382,7 +382,7 @@
 <p class="note">The memory may be present, but the query and the memory are written in different “languages”.</p><div class="footer"><span>When Does Query Expansion Help Agent Memory?</span><span>3</span></div></section>
 <section class="slide"><h2>The question</h2><div class="rule"></div><div class="center"><p class="question">Can a <em>cheap confidence signal</em> decide which agent-memory queries are worth expanding?</p></div><div class="footer"><span>When Does Query Expansion Help Agent Memory?</span><span>4</span></div></section>
 <section class="slide"><h2>How SQE works</h2><div class="rule"></div><div class="figure-row" style="grid-template-columns:1fr">
-<div><img class="figure" src="../paper/preprint/figures/method_overview.png" alt="SQE retrieval flow"><p class="caption">Dense retrieval first. If the top-1 score is below τ = 0.65, generate 2 hypothetical traces (dense + BM25) and 2 paraphrases (dense), then fuse six ranked lists with RRF (k = 60). The memory store and indices never change.</p></div>
+<div><img class="figure" src="../paper/preprint/figures/method_overview.png" alt="SQE retrieval flow"><p class="caption">Dense retrieval first. If the top-1 score is below τ = 0.65, generate 2 hypothetical traces (dense + BM25) and 2 paraphrases (dense), then fuse seven ranked lists with RRF (k = 60). The memory store and indices never change.</p></div>
 </div><div class="footer"><span>When Does Query Expansion Help Agent Memory?</span><span>5</span></div></section>
 <section class="slide"><h2>Evaluation design</h2><div class="rule"></div><div class="vcenter"><div class="metric-row">
 <div class="metric"><span>5,000</span><p>agent steps per memory store</p></div>

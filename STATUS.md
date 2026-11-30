@@ -10,6 +10,10 @@ Preprint on selective query expansion for software-agent memory.
 
 ## Done
 
+- Refreshed the project homepage with a threshold replay, all 11 retrieval
+  methods, nine paired contrasts, and the updated paper. Aligned the method
+  captions with the seven lists recorded in archived retrieval runs.
+
 - Audited the retrieval results and source-task sensitivity in
   `docs/audits/PREPRINT_REVIEW.md`. Updated the current slide deck and
   rebuilt the arXiv package from the two-column preprint.
@@ -37,3 +41,6 @@ Human relevance labels and verified downstream agent results remain open.
 2026-11-30. Checked all 12,000 new rankings against the per-seed metrics
 and query identities, reproduced the gate analysis, compiled the preprint and
 the upload ZIP, and checked the active deck at desktop and mobile widths.
+The homepage passed Chrome checks at 320, 390, 480, and 1440 pixels in both
+themes. Keyboard slider controls, mobile navigation, result filters, and
+the paper download were verified.

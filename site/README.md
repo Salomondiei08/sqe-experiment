@@ -1,8 +1,16 @@
 # SQE interactive research page
 
-This is a dependency-free static site. `index.html` loads the committed
-`data/multiseed_report.json` file and renders the released experiment without
-inventing or fetching metrics at runtime.
+The dependency-free site presents the SQE preprint, the talk, a seed 42
+threshold replay, and the multi-seed results explorer. The explorer reads
+committed exports from `data/`.
+
+Refresh numerical exports and the Paper download after updating the research
+artifacts:
+
+```bash
+python3 scripts/50_export_site_chart_data.py
+cp paper/preprint/main_preprint.pdf site/assets/sqe-paper.pdf
+```
 
 ## Local preview
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When Does Query Expansion Help Agent Memory? | SQE</title>
-<meta name="description" content="A multi-seed study of selective query-side expansion (SQE) for long-horizon software-agent memory: expanding only low-confidence queries halves the cost of expansion, but the confidence gate is no better than random.">
+<meta name="description" content="An interactive study of selective query expansion for software-agent memory across eight resampled stores and 4,000 retrieval queries.">
 <meta name="author" content="Salomon Diei">
 <link rel="canonical" href="https://salomondiei08.github.io/sqe-experiment/">
 <!-- Google Scholar -->
@@ -15,7 +15,7 @@
 <!-- Social previews -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="When Does Query Expansion Help Agent Memory?">
-<meta property="og:description" content="Selective query expansion halves the cost of always-on expansion for agent memory retrieval, but its confidence gate is no better than random. 8 seeds, 4,000 queries, all artifacts released.">
+<meta property="og:description" content="Explore how query expansion changes retrieval quality and generation cost for software-agent memory. Includes 11 retrieval methods, eight stores, and the threshold replay.">
 <meta property="og:url" content="https://salomondiei08.github.io/sqe-experiment/">
 <meta property="og:image" content="https://salomondiei08.github.io/sqe-experiment/assets/social-preview.png">
 <meta property="og:image:width" content="1200">
@@ -24,91 +24,103 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="./assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="./styles.css">
 <script>/* apply a saved theme before first paint */try{const t=localStorage.getItem("sqe-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip-link" href="#abstract">Skip to content</a>
-<header class="site-header-wrap"><div class="site-header"><a class="site-name" href="#top">SQE</a><nav aria-label="Page navigation"><a href="#abstract">Abstract</a><a href="#results">Results</a><a href="#gate">Gate</a><a href="#method">Method</a><a href="#bibtex">BibTeX</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div></header>
+<header class="site-header-wrap"><div class="site-header"><a class="site-name" href="#top"><span class="site-mark" aria-hidden="true"></span>SQE</a><nav class="desktop-nav" aria-label="Page navigation"><a href="#abstract">Abstract</a><a href="#results">Results</a><a href="#gate">Gate</a><a href="#method">Method</a><a href="#bibtex">BibTeX</a></nav>
+<details class="mobile-menu"><summary>Menu</summary><nav aria-label="Page navigation"><a href="#abstract">Abstract</a><a href="#results">Results</a><a href="#gate">Gate</a><a href="#method">Method</a><a href="#bibtex">BibTeX</a></nav></details><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div></header>
 
 <main id="top" class="page">
 
 <section class="paper-header">
-  <p class="venue">Preprint 2026</p>
+  <p class="venue">2026 preprint</p>
   <h1>When Does Query Expansion Help Agent Memory?</h1>
   <p class="subtitle">A Multi-Seed Study of Selective Expansion and Gate Reliability</p>
   <p class="authors"><a href="https://salomon.reinvent-labs.com" target="_blank" rel="noreferrer">Salomon Diei</a></p>
   <p class="affiliation">School of Computer Science and Engineering, KOREATECH, Cheonan, Republic of Korea</p>
   <p class="presentation">An earlier version was presented at <a href="https://sites.google.com/view/nafsik?pli=1&amp;authuser=0" target="_blank" rel="noreferrer">NAFSIK 2026</a></p>
   <div class="paper-links" aria-label="Research links">
-    <a class="link-button primary" href="./assets/sqe-paper.pdf" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Paper</a>
+    <a class="link-button primary" href="./assets/sqe-paper.pdf" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Read paper</a>
     <a class="link-button" href="https://github.com/Salomondiei08/sqe-experiment" target="_blank" rel="noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 16-4-4 4-4M16 8l4 4-4 4M14 4l-4 16"/></svg>Code</a>
     <a class="link-button" href="https://huggingface.co/datasets/TheReinventGuy/sqe-experiment" target="_blank" rel="noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Dataset</a>
     <a class="link-button" href="./talk/" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Talk slides</a>
     <a class="link-button" href="#bibtex"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h4v4H7zM7 11c0 3-1 5-3 6M15 7h4v4h-4zM15 11c0 3-1 5-3 6"/></svg>BibTeX</a>
   </div>
-<p class="tldr"><strong>TL;DR</strong> Expanding only low-confidence queries halves the cost of LLM query expansion for agent memory with no loss in Recall@5, but the confidence gate picks queries no better than chance. Gating, not expansion, is the open problem.</p>
+  <p class="hero-summary">SQE uses 55% fewer tokens than always expanding in the seed 42 rerun. The fixed gate’s small lead over random remains uncertain.</p>
+  <dl class="hero-evidence" aria-label="Study results">
+    <div><dt>69.4%</dt><dd>Recall@5 with SQE</dd></div>
+    <div><dt>68.5%</dt><dd>Recall@5 with dense retrieval</dd></div>
+    <div><dt>4,000</dt><dd>Queries across 8 stores</dd></div>
+  </dl>
 </section>
 
-<figure class="teaser"><a href="./assets/method_overview.png" target="_blank"><img src="./assets/method_overview.png" width="1726" height="778" alt="SQE retrieval flow: dense retrieval first; queries whose top-1 score is below the threshold are expanded into trace probes and paraphrases, searched against the same index, and fused with reciprocal rank fusion."></a><figcaption><b>Figure 1.</b> SQE retrieval flow. Dense retrieval runs first, and confident queries return the dense list unchanged. A query whose top-1 score falls below τ is expanded into two hypothetical trace probes (each searched with dense and BM25) and two paraphrases (each searched with dense). These six lists and the original dense list are fused with RRF. The memory store and both indices never change.</figcaption></figure>
+<section id="threshold" class="threshold-panel" aria-labelledby="threshold-title">
+  <div class="threshold-control">
+    <h2 id="threshold-title">Try the expansion threshold</h2>
+    <p>Replay the 500 queries from seed 42. A higher cutoff sends more queries to the LLM.</p>
+    <div id="threshold-interaction" hidden>
+      <div class="threshold-label"><label for="threshold-slider">Score cutoff</label><output id="threshold-value" for="threshold-slider"></output></div>
+      <input id="threshold-slider" type="range" min="0" max="11" step="1" value="6">
+      <div class="threshold-endpoints" aria-hidden="true"><span id="threshold-min"></span><span id="threshold-max"></span></div>
+      <dl class="threshold-metrics" aria-live="polite" aria-atomic="true">
+        <div><dt>Recall@5</dt><dd id="threshold-recall"></dd></div>
+        <div><dt>Queries expanded</dt><dd id="threshold-expanded"></dd></div>
+      </dl>
+    </div>
+    <p class="threshold-note">Observed thresholds only. The paper uses 0.65.</p>
+  </div>
+  <figure class="threshold-figure">
+    <div class="chart" id="chart-sweep" role="img" aria-label="Seed 42 threshold sweep. Line shows Recall@5 and shaded area shows the fraction of queries expanded."><noscript><img src="./assets/threshold_sweep.png" alt="Seed 42 sweep showing modest recall changes and a wide range of expansion rates"></noscript></div>
+    <figcaption><span class="legend-line">Recall@5</span><span class="legend-area">Fraction expanded</span></figcaption>
+  </figure>
+</section>
 
 <section id="abstract" class="paper-section narrow">
   <h2>Abstract</h2>
   <p>Long-horizon software agents store execution traces and later retrieve them with natural-language questions, so the query and the memory are written in different “languages”. LLM query expansion can bridge this gap, but it costs generation on every query. We study <em>Selective Query-Side Expansion</em> (SQE), which expands a query with hypothetical execution traces and paraphrases only when the top-1 dense retrieval score is low, then fuses all rankings with Reciprocal Rank Fusion.</p>
-  <p>Across 8 resampled memory stores with rebuilt indices (4,000 queries over SWE-smith agent steps), SQE reaches 69.4% Recall@5 while expanding 48% of queries; in a token-measured rerun it uses 55% fewer LLM tokens than always-on expansion. However, its gain over plain dense retrieval is small (+0.9 points, 95% CI [+0.1, +1.7]), Recall@1 drops, and it is statistically indistinguishable from a <em>random</em> gate at the same budget. An oracle analysis explains why: expansion helps only 5.3% of queries and hurts 4.2%, so even a perfect gate gains at most 5.3 points. We release all memory stores, per-method summaries, and verification scripts, and argue that confidence gating, not expansion itself, is the open problem.</p>
+  <p>Across eight resampled stores with rebuilt indices, SQE reaches 69.4% Recall@5 while expanding 48.2% of queries. Its gain over plain dense retrieval is 0.9 points (95% CI [+0.1, +1.7], Holm-adjusted p = 0.092), and Recall@1 falls. The fixed gate shows no reliable gain over the executed random control. On held-out rows, expansion helps 5.3% and hurts 4.2%, setting the upper bound for this expansion policy.</p>
 </section>
 
-<section class="paper-section narrow contributions">
-  <h2>Contributions</h2>
-  <ol>
-    <li>A formulation of the trace–query mismatch in long-horizon software-agent memory, and a selective, query-side-only expansion method that leaves the memory store and indices untouched.</li>
-    <li>A controlled multi-seed study with an <em>executed</em> random-gating baseline at matched expansion rate and provider-measured token costs.</li>
-    <li>Evidence that the top-1-score gate is not better than random, with an oracle-gate analysis that bounds what any gate could achieve in this setting.</li>
-    <li>A release of seeds, summaries, paired tests, and verification scripts so that every number in the paper can be recomputed.</li>
-  </ol>
-</section>
 
 <section id="results" class="paper-section">
   <h2>Results</h2>
   <p class="section-intro">Retrieval over 8 resampled memory stores, 500 queries each.</p>
 
-  <div class="headline-results">
-    <div><strong>69.4%</strong><span>SQE Recall@5<br>(Dense-Only 68.5%)</span></div>
-    <div><strong>48%</strong><span>of queries expanded</span></div>
-    <div><strong>−55%</strong><span>LLM tokens vs. Always-Expand</span></div>
-    <div class="neutral"><strong>+0.5</strong><span>points vs. a random gate<br>(not significant)</span></div>
-  </div>
-
   <div class="finding-cards">
-    <article class="finding"><h3>Slightly better than dense retrieval at Recall@5, worse at Recall@1</h3><p>The paired difference is +0.9 points (95% CI [+0.1, +1.7]). SQE recovers 140 targets dense retrieval missed but loses 105 it found. Recall@1 falls from 45.5% to 44.5%, and seed-to-seed spread (±2.7 points) is three times the method effect.</p></article>
-    <article class="finding negative"><h3>The gate does not beat a random gate</h3><p>Against Random-Gated-Expansion at a similar budget, SQE gains +0.5 points (CI [−0.2, +1.1]); against Always-Expand, +0.1. Expanding about half the queries recovers essentially all of the benefit, but <em>which</em> half matters little.</p></article>
-    <article class="finding"><h3>Selectivity is still a large cost saving</h3><p>SQE uses 405 tokens and 2.8 s per query versus 899 tokens and 5.4 s for Always-Expand, at equal Recall@5. Trace-only expansion is the worst operating point.</p></article>
+    <article class="finding"><h3>A small Recall@5 gain</h3><p>SQE gains 0.9 points over dense retrieval. Recall@1 is 44.5% for SQE and 45.5% for dense.</p></article>
+    <article class="finding negative"><h3>Random gating stays close</h3><p>The fixed gate gains 0.5 points over the executed random gate (95% CI [−0.2, +1.1]). Their expansion rates are 48.2% and 45.9%.</p></article>
+    <article class="finding"><h3>Query2doc improves BM25</h3><p>Query2doc gains 4.1 points over BM25. The dense variant and RM3-style BM25 both trail plain dense retrieval.</p></article>
   </div>
 
   <div class="panel interactive">
     <div class="panel-head"><h3>Explore the released results</h3><div class="results-toolbar"><label for="metric-select">Metric <select id="metric-select"><option value="recall@5">Recall@5</option><option value="recall@1">Recall@1</option><option value="recall@10">Recall@10</option><option value="mrr">MRR</option></select></label><label for="seed-select">Seed <select id="seed-select"><option value="all">All seeds</option><option>42</option><option>43</option><option>44</option><option>45</option><option>46</option><option>47</option><option>48</option><option>49</option></select></label></div></div>
-    <div class="result-columns"><div><h4>Method comparison <span class="hint">(8-seed mean)</span></h4><div id="method-chart" class="method-chart" role="img" aria-label="Method comparison chart"></div></div><div><h4>Per-seed: Dense-Only vs. SQE <span class="hint">(Recall@5)</span></h4><div id="seed-table" class="seed-table"></div></div></div>
-    <p class="data-note">Loaded live from <a href="https://github.com/Salomondiei08/sqe-experiment/tree/main/results/multiseed" target="_blank" rel="noreferrer"><code>results/multiseed/multiseed_report.json</code></a>; no numbers are hard-coded.</p>
+    <div class="result-columns"><div><h4>Method comparison <span class="hint" id="comparison-context">(8-seed mean)</span></h4><div id="method-chart" class="method-chart" aria-label="Method comparison chart"></div></div><div><h4>Dense vs. SQE <span class="hint" id="metric-context">(Recall@5)</span></h4><div id="seed-table" class="seed-table"></div></div></div>
+    <p class="data-note">Results are available in <a href="https://github.com/Salomondiei08/sqe-experiment/tree/main/results/multiseed" target="_blank" rel="noreferrer"><code>results/multiseed/multiseed_report.json</code></a>.</p>
   </div>
 
   <div class="table-wrap">
-    <h3>Paired bootstrap: SQE minus each baseline</h3>
+    <h3>Paired bootstrap for SQE versus each baseline</h3>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Paired bootstrap results">
     <table>
       <thead><tr><th scope="col">Baseline</th><th scope="col">ΔRecall@5</th><th scope="col">95% CI</th><th scope="col">p</th><th scope="col">Holm p</th></tr></thead>
       <tbody id="paired-body"><tr><td colspan="5">Loading the released paired tests.</td></tr></tbody>
     </table>
-    <p class="table-note">Two-sided paired bootstrap pooled over 4,000 query rows; Holm p adjusts for the six comparisons. Seeds share about 30% of their memories, so these intervals are descriptive and likely too narrow.</p>
+    </div>
+    <p class="table-note">Two-sided bootstrap over 4,000 paired queries. Holm correction covers nine comparisons. The stores overlap, so the intervals are descriptive.</p>
   </div>
 
   <div class="figure-grid">
-    <figure><div class="chart" id="chart-multiseed" role="img" aria-label="Recall@5 per seed and 8-seed mean for each method"><noscript><img src="./assets/multiseed_recall5.png" alt="Recall@5 per seed and 8-seed mean for each method"></noscript></div><figcaption><b>Figure 2.</b> Recall@5 per seed (dots) and 8-seed mean (bar). The dashed line is the Dense-Only mean. Seed variance dominates every expansion effect.</figcaption><a class="png-link" href="./assets/multiseed_recall5.png" target="_blank">PNG used in the paper</a></figure>
-    <figure><div class="chart" id="chart-cost" role="img" aria-label="Measured LLM tokens per query against 8-seed mean Recall@5"><noscript><img src="./assets/cost_quality.png" alt="Measured LLM tokens per query against 8-seed mean Recall@5"></noscript></div><figcaption><b>Figure 3.</b> Cost against quality: measured LLM tokens per query (seed 42) against 8-seed mean Recall@5. SQE matches Always-Expand at roughly half the tokens, but so does the random gate.</figcaption><a class="png-link" href="./assets/cost_quality.png" target="_blank">PNG used in the paper</a></figure>
+    <figure><div class="chart" id="chart-multiseed" role="img" aria-label="Recall@5 per seed and 8-seed mean for each method"><noscript><img src="./assets/multiseed_recall5.png" alt="Recall@5 per seed and 8-seed mean for each method"></noscript></div><figcaption><b>Figure 2.</b> Recall@5 per seed (dots) and the eight-seed mean (tick) for the original probe and gate ablations. The dashed line marks the dense mean.</figcaption><a class="png-link" href="./assets/multiseed_recall5.png" target="_blank">Original figure (PNG)</a></figure>
+    <figure><div class="chart" id="chart-cost" role="img" aria-label="Measured LLM tokens per query against 8-seed mean Recall@5"><noscript><img src="./assets/cost_quality.png" alt="Measured LLM tokens per query against 8-seed mean Recall@5"></noscript></div><figcaption><b>Figure 3.</b> Cost against quality: measured LLM tokens per query (seed 42) against 8-seed mean Recall@5. SQE uses 405 tokens per query and Always-Expand uses 899 in the cost rerun. Dense uses zero generation tokens.</figcaption><a class="png-link" href="./assets/cost_quality.png" target="_blank">Original figure (PNG)</a></figure>
   </div>
 </section>
 
 <section id="gate" class="paper-section">
-  <h2>Why the gate fails</h2>
-  <p class="section-intro">The top-1 score finds hard queries, but not the ones expansion can fix.</p>
+  <h2>What the gate can predict</h2>
+  <p class="section-intro">Predicting a difficult query and predicting the benefit of expansion are separate tasks.</p>
   <figure class="gate-chart">
     <svg viewBox="0 0 760 252" role="img" aria-labelledby="gate-chart-title"><title id="gate-chart-title">Seed 42 queries by dense top-1 score: 230 fall below the threshold 0.65 and are expanded, 270 are above it and keep the dense result.</title>
       <rect class="bar-exp" x="30.5" y="188.50" width="99" height="1.50"/><rect class="bar-exp" x="130.5" y="178.80" width="99" height="11.20"/><rect class="bar-exp" x="230.5" y="148.70" width="99" height="41.30"/><rect class="bar-exp" x="330.5" y="95.50" width="39" height="94.50"/><rect class="bar-exp" x="370.5" y="83.25" width="39" height="106.75"/><rect class="bar-exp" x="410.5" y="53.50" width="19" height="136.50"/><rect class="bar-kept" x="430.5" y="32.50" width="19" height="157.50"/><rect class="bar-kept" x="450.5" y="76.25" width="39" height="113.75"/><rect class="bar-kept" x="490.5" y="97.25" width="39" height="92.75"/><rect class="bar-kept" x="530.5" y="130.50" width="99" height="59.50"/><rect class="bar-kept" x="630.5" y="174.60" width="99" height="15.40"/>
@@ -120,22 +132,29 @@
       <text x="130" y="208" text-anchor="middle">0.50</text><text x="330" y="208" text-anchor="middle">0.60</text><text x="530" y="208" text-anchor="middle">0.70</text><text x="730" y="208" text-anchor="end">0.80</text>
       <text x="380" y="248" text-anchor="middle">Dense top-1 score</text>
     </svg>
-    <figcaption><b>Figure 4.</b> The gate on seed 42. Each bar is a score range; its area is the number of queries that land there. Queries left of τ get LLM expansion, queries right of it return the dense list. Counts come from the released threshold sweep.</figcaption>
+    <figcaption><b>Figure 4.</b> Query scores on seed 42 at the paper’s fixed cutoff. Bar area gives the query count for each score range. The 230 queries below 0.65 are expanded.</figcaption>
   </figure>
   <div class="gate-cards">
-    <article><p class="big-number">61.7%<span> vs. 75.9%</span></p><h3>Low confidence marks hard queries, not fixable ones</h3><p>On seed 42, expanded queries reach 61.7% Recall@5 and non-expanded ones 75.9%. Expansion does not reliably repair the hard ones.</p></article>
-    <article><p class="big-number">2.2<span> pts</span></p><h3>The threshold barely matters</h3><p>Recall@5 stays within a 2.2-point band while the expansion rate goes from 0% to 100%. Leave-one-seed-out threshold selection gives +0.6 points over dense (CI [−0.1, +1.3]); BM25-agreement variants do not close the gap.</p></article>
-    <article><p class="big-number">5.3%<span> help, 4.2% hurt</span></p><h3>There is little headroom for any gate</h3><p>An oracle that expands exactly the queries expansion helps reaches 73.5% Recall@5 against 68.2% for dense. The remaining 90% of queries have the same outcome either way.</p></article>
+    <article><p class="big-number">61.7%<span> vs. 75.9%</span></p><h3>Low confidence marks harder queries</h3><p>On seed 42, expanded queries reach 61.7% Recall@5 and non-expanded ones 75.9%. This split describes recall after the gate has run.</p></article>
+    <article><p class="big-number">2.2<span> pts</span></p><h3>Recall changes little across cutoffs</h3><p>Recall@5 stays within a 2.2-point band while the expansion rate goes from 0% to 100%. Leave-one-seed-out threshold selection gains 0.6 points over dense (CI [−0.1, +1.3]).</p></article>
+    <article><p class="big-number">5.3%<span> help, 4.2% hurt</span></p><h3>The oracle bounds this policy</h3><p>An oracle that expands exactly the queries expansion helps reaches 73.5% Recall@5 against 68.2% for dense. The remaining 90% of queries have the same outcome either way.</p></article>
   </div>
-  <div class="figure-grid">
-    <figure><div class="chart" id="chart-sweep" role="img" aria-label="Recall@5 and expansion rate across gate thresholds on seed 42"><noscript><img src="./assets/threshold_sweep.png" alt="Recall@5 and expansion rate across gate thresholds on seed 42"></noscript></div><figcaption><b>Figure 5.</b> Post-hoc threshold sweep on seed 42. Recall@5 (line) varies by about 2 points while the fraction of expanded queries (shaded) spans 0–100%.</figcaption><a class="png-link" href="./assets/threshold_sweep.png" target="_blank">PNG used in the paper</a></figure>
-    <figure><div class="chart" id="chart-headroom" role="img" aria-label="Held-out oracle headroom compared with dense retrieval and always expanding"><noscript><img src="./assets/gate_headroom.png" alt="Held-out oracle headroom compared with dense retrieval and always expanding"></noscript></div><figcaption><b>Figure 6.</b> Held-out oracle headroom. Even a perfect per-query gate gains about 5 points over dense retrieval; always expanding gains about 1.</figcaption><a class="png-link" href="./assets/gate_headroom.png" target="_blank">PNG used in the paper</a></figure>
+  <div class="gate-evidence">
+    <article class="smv-panel">
+      <h3>SMV shows an exploratory gain</h3>
+      <p>Score magnitude and variance (SMV) uses the top ten dense scores to decide which queries to expand.</p>
+      <dl id="smv-results" class="smv-metrics" hidden></dl>
+      <p>Threshold tuning excludes the held-out queries’ source tasks. The test replays archived outcomes across overlapping stores.</p>
+      <a href="https://github.com/Salomondiei08/sqe-experiment/blob/main/results/gate_calibration/task_disjoint_gate_study.json">View all seven gate features</a>
+    </article>
+    <figure><div class="chart" id="chart-headroom" role="img" aria-label="Held-out oracle headroom compared with dense retrieval and always expanding"><noscript><img src="./assets/gate_headroom.png" alt="Held-out oracle headroom compared with dense retrieval and always expanding"></noscript></div><figcaption><b>Figure 6.</b> Held-out oracle headroom. Even a perfect per-query gate gains about 5 points over dense retrieval; always expanding gains about 1.</figcaption><a class="png-link" href="./assets/gate_headroom.png" target="_blank">Original figure (PNG)</a></figure>
   </div>
 </section>
 
 <section id="method" class="paper-section">
   <h2>Method</h2>
   <p class="section-intro">SQE changes only the query at retrieval time. The memory store and both indices stay unchanged.</p>
+  <figure class="teaser"><a href="./assets/method_overview.png" target="_blank"><img src="./assets/method_overview.png" width="1726" height="778" loading="lazy" decoding="async" alt="SQE retrieval flow: dense retrieval first; queries whose top-1 score is below the threshold are expanded into trace probes and paraphrases, searched against the same index, and fused with reciprocal rank fusion."></a><figcaption>Dense retrieval runs first. SQE expands below the threshold and fuses six probe lists with the original dense list. The memory store and indices stay fixed.</figcaption></figure>
   <ol class="method-steps">
     <li><span class="step">1</span><strong>Retrieve</strong>Run dense retrieval (bge-m3, FAISS) over the trace store and read the top-1 score.</li>
     <li><span class="step">2</span><strong>Gate</strong>If the top-1 score is at least τ = 0.65, return the dense list unchanged.</li>
@@ -151,17 +170,18 @@
     <li><strong>Queries.</strong> Evaluation queries are written by an LLM that sees the target trace, which can leak wording. A human-audit packet is prepared but unlabeled.</li>
     <li><strong>Relevance labels.</strong> Only the exact source step counts as relevant, so Recall@k may understate all methods.</li>
     <li><strong>No downstream outcome.</strong> Recall@k is an intermediate signal; agent Pass@1 on SWE-bench-style tasks is not measured.</li>
-    <li><strong>Statistics.</strong> Seeds share about 30% of their memories, so pooled intervals are likely too narrow; no multiplicity correction is applied.</li>
+    <li><strong>Statistics.</strong> Stores share about 30% of their steps. Holm correction addresses the nine comparisons. Dependence across stores still limits inference.</li>
     <li><strong>Scope.</strong> One embedder, one generator, one trace source, and one memory size.</li>
   </ul>
 </section>
 
 <section class="paper-section artifacts">
   <h2>Reproducibility</h2>
-  <p class="section-intro"><code>scripts/07_verify_experiment.py</code> recomputes every metric from the result files and checks each table against its declared source.</p>
+  <p class="section-intro">Explore the archived rankings, per-seed summaries, analysis code, and the statistical sensitivity checks.</p>
   <ul>
     <li><a href="https://github.com/Salomondiei08/sqe-experiment/tree/main/scripts" target="_blank" rel="noreferrer">Experiment scripts</a><span>Dataset preparation, retrieval, evaluation, verification, and audit tooling.</span></li>
     <li><a href="https://github.com/Salomondiei08/sqe-experiment/tree/main/results/multiseed" target="_blank" rel="noreferrer">Multi-seed evidence</a><span>Per-seed summaries, paired tests, and win/loss analysis.</span></li>
+    <li><a href="https://github.com/Salomondiei08/sqe-experiment/blob/main/docs/audits/PREPRINT_REVIEW.md">Detailed analysis</a><span>Source-task sensitivity, baseline behavior, and the evidence limits.</span></li>
     <li><a href="https://github.com/Salomondiei08/sqe-experiment/tree/main/paper" target="_blank" rel="noreferrer">Paper source and figures</a><span>LaTeX source (single-column and two-column preprint), tables, and figures generated from the released JSON.</span></li>
     <li><a href="https://huggingface.co/datasets/TheReinventGuy/sqe-experiment" target="_blank" rel="noreferrer">Hugging Face dataset</a><span>Memory stores, evaluation pairs, and result artifacts.</span></li>
   </ul>
@@ -169,7 +189,7 @@
 
 <section id="bibtex" class="paper-section citation-section">
   <h2>BibTeX</h2>
-  <div class="citation-box"><pre id="citation">@misc{diei2026sqe,
+  <div class="citation-box"><pre id="citation" tabindex="0">@misc{diei2026sqe,
   title  = {When Does Query Expansion Help Agent Memory? A Multi-Seed Study of Selective Expansion and Gate Reliability},
   author = {Diei, Salomon},
   year   = {2026},

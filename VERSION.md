@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Refreshed the research site and added an interactive threshold replay,
+  complete comparison data, and the exploratory SMV result.
+
 - Rebuilt the arXiv package from the two-column preprint, added a
   source-task sensitivity analysis, and updated the current talk deck.
 

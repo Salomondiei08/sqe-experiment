@@ -3,7 +3,8 @@
   "tokens": "results/seed42/full_report_v2.json#measured_token_runs",
   "sweep": "results/seed42/full_report_v2.json#threshold_sweep",
   "headroom": "results/gate_calibration/gate_headroom_diagnostics.json",
-  "paired": "results/multiseed/multiseed_paired_tests.json"
+  "paired": "results/multiseed/multiseed_paired_tests.json",
+  "smv": "results/gate_calibration/task_disjoint_gate_study.json"
  },
  "tokens_per_query": {
   "Dense-Only": 0.0,
@@ -125,6 +126,13 @@
    "oracle": 0.692
   }
  ],
+ "smv": {
+  "delta_vs_random": 0.011210000000000012,
+  "expand_rate": 0.32675,
+  "positive_seeds": 8,
+  "seed_count": 8,
+  "adjusted_p": 0.0546875
+ },
  "paired_tests": {
   "p_value_definition": "two-sided paired bootstrap; p_holm is Holm-adjusted across the listed baselines",
   "rows": [
@@ -179,6 +187,33 @@
     "delta": 0.05625,
     "ci_low": 0.04674375,
     "ci_high": 0.066,
+    "p_value": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "baseline": "Query2doc-Dense",
+    "n_queries": 4000,
+    "delta": 0.0955,
+    "ci_low": 0.083,
+    "ci_high": 0.10850624999999992,
+    "p_value": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "baseline": "Query2doc-BM25",
+    "n_queries": 4000,
+    "delta": 0.351,
+    "ci_low": 0.334,
+    "ci_high": 0.36775624999999995,
+    "p_value": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "baseline": "RM3-BM25",
+    "n_queries": 4000,
+    "delta": 0.51075,
+    "ci_low": 0.49375,
+    "ci_high": 0.528,
     "p_value": 0.0,
     "p_holm": 0.0
    }
