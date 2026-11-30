@@ -94,22 +94,15 @@
   <div class="table-wrap">
     <h3>Paired bootstrap: SQE minus each baseline</h3>
     <table>
-      <thead><tr><th scope="col">Baseline</th><th scope="col">ΔRecall@5</th><th scope="col">95% CI</th><th scope="col">p</th></tr></thead>
-      <tbody>
-        <tr><td>Dense-Only</td><td>+0.9</td><td>[+0.1, +1.7]</td><td>0.015</td></tr>
-        <tr><td>Hybrid-RRF</td><td>+5.9</td><td>[+4.8, +7.0]</td><td>&lt;0.001</td></tr>
-        <tr><td>Always-Expand</td><td>+0.1</td><td>[−0.4, +0.7]</td><td>0.315</td></tr>
-        <tr class="key-row"><td>Random-Gated-Expansion</td><td>+0.5</td><td>[−0.2, +1.1]</td><td>0.085</td></tr>
-        <tr><td>Paraphrases-Only</td><td>+1.1</td><td>[+0.3, +1.9]</td><td>0.005</td></tr>
-        <tr><td>HyDE-Traces-Only</td><td>+5.6</td><td>[+4.7, +6.6]</td><td>&lt;0.001</td></tr>
-      </tbody>
+      <thead><tr><th scope="col">Baseline</th><th scope="col">ΔRecall@5</th><th scope="col">95% CI</th><th scope="col">p</th><th scope="col">Holm p</th></tr></thead>
+      <tbody id="paired-body"><tr><td colspan="5">Loading the released paired tests.</td></tr></tbody>
     </table>
-    <p class="table-note">Pooled over 4,000 query rows. Seeds share about 30% of their memories, so these intervals are descriptive and likely too narrow.</p>
+    <p class="table-note">Two-sided paired bootstrap pooled over 4,000 query rows; Holm p adjusts for the six comparisons. Seeds share about 30% of their memories, so these intervals are descriptive and likely too narrow.</p>
   </div>
 
   <div class="figure-grid">
-    <figure><a href="./assets/multiseed_recall5.png" target="_blank"><img src="./assets/multiseed_recall5.png" width="1042" height="600" alt="Recall@5 per seed and 8-seed mean for each method" loading="lazy"></a><figcaption><b>Figure 2.</b> Recall@5 per seed (dots) and 8-seed mean (bar). The dashed line is the Dense-Only mean. Seed variance dominates every expansion effect.</figcaption></figure>
-    <figure><a href="./assets/cost_quality.png" target="_blank"><img src="./assets/cost_quality.png" width="874" height="576" alt="Measured LLM tokens per query against 8-seed mean Recall@5" loading="lazy"></a><figcaption><b>Figure 3.</b> Cost against quality: measured LLM tokens per query (seed 42) against 8-seed mean Recall@5. SQE matches Always-Expand at roughly half the tokens, but so does the random gate.</figcaption></figure>
+    <figure><div class="chart" id="chart-multiseed" role="img" aria-label="Recall@5 per seed and 8-seed mean for each method"><noscript><img src="./assets/multiseed_recall5.png" alt="Recall@5 per seed and 8-seed mean for each method"></noscript></div><figcaption><b>Figure 2.</b> Recall@5 per seed (dots) and 8-seed mean (bar). The dashed line is the Dense-Only mean. Seed variance dominates every expansion effect.</figcaption><a class="png-link" href="./assets/multiseed_recall5.png" target="_blank">PNG used in the paper</a></figure>
+    <figure><div class="chart" id="chart-cost" role="img" aria-label="Measured LLM tokens per query against 8-seed mean Recall@5"><noscript><img src="./assets/cost_quality.png" alt="Measured LLM tokens per query against 8-seed mean Recall@5"></noscript></div><figcaption><b>Figure 3.</b> Cost against quality: measured LLM tokens per query (seed 42) against 8-seed mean Recall@5. SQE matches Always-Expand at roughly half the tokens, but so does the random gate.</figcaption><a class="png-link" href="./assets/cost_quality.png" target="_blank">PNG used in the paper</a></figure>
   </div>
 </section>
 
@@ -135,8 +128,8 @@
     <article><p class="big-number">5.3%<span> help, 4.2% hurt</span></p><h3>There is little headroom for any gate</h3><p>An oracle that expands exactly the queries expansion helps reaches 73.5% Recall@5 against 68.2% for dense. The remaining 90% of queries have the same outcome either way.</p></article>
   </div>
   <div class="figure-grid">
-    <figure><a href="./assets/threshold_sweep.png" target="_blank"><img src="./assets/threshold_sweep.png" width="1017" height="555" alt="Recall@5 and expansion rate across gate thresholds on seed 42" loading="lazy"></a><figcaption><b>Figure 5.</b> Post-hoc threshold sweep on seed 42. Recall@5 (line) varies by about 2 points while the fraction of expanded queries (shaded) spans 0–100%.</figcaption></figure>
-    <figure><a href="./assets/gate_headroom.png" target="_blank"><img src="./assets/gate_headroom.png" width="913" height="604" alt="Held-out oracle headroom compared with dense retrieval and always expanding" loading="lazy"></a><figcaption><b>Figure 6.</b> Held-out oracle headroom. Even a perfect per-query gate gains about 5 points over dense retrieval; always expanding gains about 1.</figcaption></figure>
+    <figure><div class="chart" id="chart-sweep" role="img" aria-label="Recall@5 and expansion rate across gate thresholds on seed 42"><noscript><img src="./assets/threshold_sweep.png" alt="Recall@5 and expansion rate across gate thresholds on seed 42"></noscript></div><figcaption><b>Figure 5.</b> Post-hoc threshold sweep on seed 42. Recall@5 (line) varies by about 2 points while the fraction of expanded queries (shaded) spans 0–100%.</figcaption><a class="png-link" href="./assets/threshold_sweep.png" target="_blank">PNG used in the paper</a></figure>
+    <figure><div class="chart" id="chart-headroom" role="img" aria-label="Held-out oracle headroom compared with dense retrieval and always expanding"><noscript><img src="./assets/gate_headroom.png" alt="Held-out oracle headroom compared with dense retrieval and always expanding"></noscript></div><figcaption><b>Figure 6.</b> Held-out oracle headroom. Even a perfect per-query gate gains about 5 points over dense retrieval; always expanding gains about 1.</figcaption><a class="png-link" href="./assets/gate_headroom.png" target="_blank">PNG used in the paper</a></figure>
   </div>
 </section>
 

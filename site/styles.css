@@ -243,3 +243,34 @@ figcaption b { color: var(--ink); font-family: var(--head); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* SVG figures drawn by app.js; classes carry the colour meaning so both themes work. */
+.chart { padding: 14px 12px 6px; background: var(--bg); border: 1px solid var(--rule); border-radius: var(--radius); min-height: 220px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart img { display: block; width: 100%; }
+.chart text { font: 500 13px var(--head); fill: var(--muted); }
+.chart .label { font-size: 13px; }
+.chart .value { font-weight: 700; }
+.chart .axis-title { font-size: 13px; fill: var(--ink); }
+.chart .axis { stroke: var(--muted); stroke-width: 1; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .ref { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
+.chart .tau { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 5 4; }
+.chart .tau-text { fill: var(--amber-ink); font-weight: 700; }
+.chart .area { fill: var(--teal-soft); }
+.chart .line { fill: none; stroke: var(--ink); stroke-width: 2; }
+.chart .c-ink { fill: var(--ink); }
+.chart .c-sqe { fill: var(--teal); }
+.chart .c-gate { fill: var(--amber); }
+.chart .c-base { fill: var(--muted); }
+.chart .c-kept { fill: var(--kept); }
+.chart .dot { opacity: 0.4; }
+.chart .point { stroke: var(--bg); stroke-width: 2; }
+.chart .c-sqe-text { fill: var(--teal); font-weight: 700; }
+.chart .c-gate-text { fill: var(--amber-ink); font-weight: 700; }
+.chart .c-base-text { fill: var(--muted); }
+.png-link { display: inline-block; margin-top: 6px; font-size: 0.8125rem; }
+@media (max-width: 700px) {
+  /* SVG text is in viewBox units and shrinks with the figure: scale it back up on phones */
+  .chart text, .chart .label, .chart .axis-title { font-size: 19px; }
+}
