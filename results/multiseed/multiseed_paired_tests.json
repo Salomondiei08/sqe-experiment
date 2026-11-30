@@ -69,6 +69,33 @@
       "ci_high": 0.066,
       "p_value": 0.0,
       "p_holm": 0.0
+    },
+    {
+      "baseline": "Query2doc-Dense",
+      "n_queries": 4000,
+      "delta": 0.0955,
+      "ci_low": 0.083,
+      "ci_high": 0.10850624999999992,
+      "p_value": 0.0,
+      "p_holm": 0.0
+    },
+    {
+      "baseline": "Query2doc-BM25",
+      "n_queries": 4000,
+      "delta": 0.351,
+      "ci_low": 0.334,
+      "ci_high": 0.36775624999999995,
+      "p_value": 0.0,
+      "p_holm": 0.0
+    },
+    {
+      "baseline": "RM3-BM25",
+      "n_queries": 4000,
+      "delta": 0.51075,
+      "ci_low": 0.49375,
+      "ci_high": 0.528,
+      "p_value": 0.0,
+      "p_holm": 0.0
     }
   ]
 }

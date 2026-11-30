@@ -9,7 +9,9 @@ appears in the held-out seed, so no SWE-smith task is seen at tuning and test.
 Each gate is compared with Dense-Only and with the exact expected Recall@5 of a
 random gate that expands the same number of held-out queries. Uncertainty is a
 seed-level paired bootstrap (resampling the 8 held-out seeds), which respects
-the dependence between queries of one seed.
+the dependence between queries of one seed. The report also includes a
+two-sided seedwise sign test with Bonferroni correction across the seven
+features. Both views are exploratory because the seed stores overlap.
 
 Usage:
     python scripts/48_task_disjoint_gate_study.py \
@@ -21,6 +23,7 @@ Usage:
 
 import argparse
 import json
+from math import comb
 from pathlib import Path
 
 import numpy as np
@@ -119,14 +122,34 @@ def main(args):
     for feature in FEATURES:
         per_seed = evaluate(all_rows, feature)
         vs_dense = seed_bootstrap([s["recall5"] - s["dense_recall5"] for s in per_seed])
-        vs_random = seed_bootstrap([s["recall5"] - s["random_recall5"] for s in per_seed])
+        random_diffs = [s["recall5"] - s["random_recall5"] for s in per_seed]
+        vs_random = seed_bootstrap(random_diffs)
+        wins = sum(delta > 1e-12 for delta in random_diffs)
+        losses = sum(delta < -1e-12 for delta in random_diffs)
+        non_ties = wins + losses
+        sign_tail = sum(comb(non_ties, k) for k in range(min(wins, losses) + 1))
+        sign_p = min(1.0, 2 * sign_tail / 2**non_ties)
         report["gates"][feature] = {
             "per_seed": per_seed,
             "mean_expand_rate": float(np.mean([s["expand_rate"] for s in per_seed])),
             "mean_train_rows": float(np.mean([s["n_train"] for s in per_seed])),
             "vs_dense": dict(zip(["delta", "ci_low", "ci_high", "p"], vs_dense)),
             "vs_random": dict(zip(["delta", "ci_low", "ci_high", "p"], vs_random)),
+            "sign_test_vs_random": {
+                "wins": wins, "losses": losses, "ties": len(per_seed) - non_ties,
+                "p": sign_p, "p_bonferroni": min(1.0, len(FEATURES) * sign_p),
+            },
         }
+
+    # Check whether small differences in the recomputed rankings drive the SMV result.
+    matched_rows = [row for row in all_rows if row["dense_matches_archived"]]
+    matched_smv = evaluate(matched_rows, "smv")
+    matched_diffs = [row["recall5"] - row["random_recall5"] for row in matched_smv]
+    report["smv_matching_rankings_only"] = {
+        "n_rows": len(matched_rows),
+        "wins": int(sum(delta > 1e-12 for delta in matched_diffs)),
+        "delta_vs_random": float(np.mean(matched_diffs)),
+    }
 
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -135,7 +158,7 @@ def main(args):
     lines = [
         r"\begin{tabular}{lrrrr}",
         r"\toprule",
-        r"Gate feature & Expand \% & $\Delta$ vs Dense & $\Delta$ vs Random & $p$ vs Random \\",
+        r"Gate feature & Expand \% & $\Delta$ vs Dense & $\Delta$ vs Random & Adjusted sign $p$ \\",
         r"\midrule",
     ]
     for feature in FEATURES:
@@ -145,7 +168,7 @@ def main(args):
             f"{feature.replace('_', r'\_')} & {100 * g['mean_expand_rate']:.1f} & "
             f"{100 * d['delta']:+.1f} [{100 * d['ci_low']:+.1f}, {100 * d['ci_high']:+.1f}] & "
             f"{100 * r['delta']:+.1f} [{100 * r['ci_low']:+.1f}, {100 * r['ci_high']:+.1f}] & "
-            f"{r['p']:.3f} \\\\"
+            f"{g['sign_test_vs_random']['p_bonferroni']:.3f} \\\\"
         )
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     Path(args.table_output).write_text("\n".join(lines))

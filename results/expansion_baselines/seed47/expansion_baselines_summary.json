@@ -1,0 +1,26 @@
+{
+  "seed": 47,
+  "n_queries": 500,
+  "llm_model": "Qwen3.6-35B-A3B",
+  "query2doc_shot_source": "/home/nlp-07/sqe_runs/hf_dataset/data/memory_seed48",
+  "methods": {
+    "query2doc_dense": {
+      "recall@1": 0.336,
+      "recall@5": 0.55,
+      "recall@10": 0.63,
+      "mean_llm_tokens": 739.216
+    },
+    "query2doc_bm25": {
+      "recall@1": 0.172,
+      "recall@5": 0.31,
+      "recall@10": 0.346,
+      "mean_llm_tokens": 739.216
+    },
+    "rm3_bm25": {
+      "recall@1": 0.082,
+      "recall@5": 0.19,
+      "recall@10": 0.226,
+      "mean_llm_tokens": 0.0
+    }
+  }
+}

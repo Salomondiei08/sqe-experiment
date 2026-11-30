@@ -107,6 +107,13 @@
         "ci_low": 0.0026857874999999805,
         "ci_high": 0.007390537500000021,
         "p": 0.0002
+      },
+      "sign_test_vs_random": {
+        "wins": 7,
+        "losses": 1,
+        "ties": 0,
+        "p": 0.0703125,
+        "p_bonferroni": 0.4921875
       }
     },
     "margin": {
@@ -205,6 +212,13 @@
         "ci_low": -0.00010000000000000286,
         "ci_high": 0.010267162500000024,
         "p": 0.0552
+      },
+      "sign_test_vs_random": {
+        "wins": 6,
+        "losses": 2,
+        "ties": 0,
+        "p": 0.2890625,
+        "p_bonferroni": 1.0
       }
     },
     "nqc": {
@@ -303,6 +317,13 @@
         "ci_low": 0.0052247625000000075,
         "ci_high": 0.01697800000000002,
         "p": 0.0
+      },
+      "sign_test_vs_random": {
+        "wins": 7,
+        "losses": 1,
+        "ties": 0,
+        "p": 0.0703125,
+        "p_bonferroni": 0.4921875
       }
     },
     "wig": {
@@ -401,6 +422,13 @@
         "ci_low": 0.0010832125000000024,
         "ci_high": 0.010674112500000043,
         "p": 0.0134
+      },
+      "sign_test_vs_random": {
+        "wins": 6,
+        "losses": 2,
+        "ties": 0,
+        "p": 0.2890625,
+        "p_bonferroni": 1.0
       }
     },
     "smv": {
@@ -499,6 +527,13 @@
         "ci_low": 0.007866474999999998,
         "ci_high": 0.014626000000000028,
         "p": 0.0
+      },
+      "sign_test_vs_random": {
+        "wins": 8,
+        "losses": 0,
+        "ties": 0,
+        "p": 0.0078125,
+        "p_bonferroni": 0.0546875
       }
     },
     "bm25_top1": {
@@ -597,6 +632,13 @@
         "ci_low": -0.001927499999999971,
         "ci_high": 0.0035515624999999857,
         "p": 0.3992
+      },
+      "sign_test_vs_random": {
+        "wins": 6,
+        "losses": 2,
+        "ties": 0,
+        "p": 0.2890625,
+        "p_bonferroni": 1.0
       }
     },
     "agreement_at10": {
@@ -695,10 +737,22 @@
         "ci_low": -0.0013110874999999514,
         "ci_high": 0.009735999999999995,
         "p": 0.1278
+      },
+      "sign_test_vs_random": {
+        "wins": 6,
+        "losses": 2,
+        "ties": 0,
+        "p": 0.2890625,
+        "p_bonferroni": 1.0
       }
     }
   },
   "oracle_recall5": 0.73625,
   "dense_recall5": 0.685,
-  "always_expand_recall5": 0.69225
+  "always_expand_recall5": 0.69225,
+  "smv_matching_rankings_only": {
+    "n_rows": 3961,
+    "wins": 8,
+    "delta_vs_random": 0.010753651643098175
+  }
 }

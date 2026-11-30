@@ -56,7 +56,7 @@ interactive per-seed view, paired tests, and all figures.
 
 ## Reproduce and verify
 
-Every number in the paper is recomputed from released result files.
+The retrieval results are computed from archived per-query rankings.
 
 ```bash
 make help        # list targets
@@ -78,6 +78,8 @@ The full pipeline (dataset preparation, index building, baselines, SQE, evaluati
 is `scripts/01_prepare_dataset.py` through `scripts/06_make_paper_artifacts.py`.
 Memory stores and per-query rows are on the
 [Hugging Face dataset](https://huggingface.co/datasets/TheReinventGuy/sqe-experiment).
+See [the results guide](results/README.md) for the eight-seed expansion
+baseline and query-performance predictor analyses.
 
 ## Repository map
 

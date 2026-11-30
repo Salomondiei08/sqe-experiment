@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added eight-seed Query2doc and RM3-style BM25 results, Holm-adjusted paired
+  tests across nine contrasts, and exploratory SMV gate analysis to the preprint.
+
 - Added the two-column preprint of the paper (`paper/preprint/`) with figures
   rebuilt from the released JSON, corrected method and data claims after a fact
   check, and fixed author lists and venues in the references.

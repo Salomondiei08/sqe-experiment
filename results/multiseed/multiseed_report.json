@@ -15,7 +15,7 @@
     {
       "seed": 42,
       "status": "complete",
-      "results_dir": "/home/nlp-07/sqe_experiment/results/seed42",
+      "results_dir": "results/seed42",
       "methods": {
         "Dense-Only": {
           "n_queries": 500,
@@ -77,13 +77,37 @@
           "recall@10": 0.754,
           "mrr": 0.5642880952380951,
           "expansion_rate": 0.46
+        },
+        "Query2doc-Dense": {
+          "n_queries": 500,
+          "recall@1": 0.418,
+          "recall@5": 0.626,
+          "recall@10": 0.678,
+          "mrr": 0.503206349206349,
+          "expansion_rate": 0.0
+        },
+        "Query2doc-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.196,
+          "recall@5": 0.348,
+          "recall@10": 0.408,
+          "mrr": 0.2599103174603174,
+          "expansion_rate": 0.0
+        },
+        "RM3-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.086,
+          "recall@5": 0.202,
+          "recall@10": 0.242,
+          "mrr": 0.13319365079365084,
+          "expansion_rate": 0.0
         }
       }
     },
     {
       "seed": 43,
       "status": "complete",
-      "results_dir": "/home/nlp-07/sqe_experiment/results/seed43",
+      "results_dir": "results/seed43",
       "methods": {
         "Dense-Only": {
           "n_queries": 500,
@@ -145,13 +169,37 @@
           "recall@10": 0.738,
           "mrr": 0.5353571428571425,
           "expansion_rate": 0.496
+        },
+        "Query2doc-Dense": {
+          "n_queries": 500,
+          "recall@1": 0.342,
+          "recall@5": 0.558,
+          "recall@10": 0.642,
+          "mrr": 0.4364444444444444,
+          "expansion_rate": 0.0
+        },
+        "Query2doc-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.208,
+          "recall@5": 0.346,
+          "recall@10": 0.404,
+          "mrr": 0.26775158730158727,
+          "expansion_rate": 0.0
+        },
+        "RM3-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.082,
+          "recall@5": 0.182,
+          "recall@10": 0.224,
+          "mrr": 0.12302857142857153,
+          "expansion_rate": 0.0
         }
       }
     },
     {
       "seed": 44,
       "status": "complete",
-      "results_dir": "/home/nlp-07/sqe_experiment/results/seed44",
+      "results_dir": "results/seed44",
       "methods": {
         "Dense-Only": {
           "n_queries": 500,
@@ -213,13 +261,37 @@
           "recall@10": 0.786,
           "mrr": 0.5928920634920634,
           "expansion_rate": 0.446
+        },
+        "Query2doc-Dense": {
+          "n_queries": 500,
+          "recall@1": 0.414,
+          "recall@5": 0.648,
+          "recall@10": 0.718,
+          "mrr": 0.5152222222222224,
+          "expansion_rate": 0.0
+        },
+        "Query2doc-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.194,
+          "recall@5": 0.35,
+          "recall@10": 0.414,
+          "mrr": 0.2558412698412698,
+          "expansion_rate": 0.0
+        },
+        "RM3-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.078,
+          "recall@5": 0.192,
+          "recall@10": 0.238,
+          "mrr": 0.1248269841269842,
+          "expansion_rate": 0.0
         }
       }
     },
     {
       "seed": 45,
       "status": "complete",
-      "results_dir": "/home/nlp-07/sqe_experiment/results/seed45",
+      "results_dir": "results/seed45",
       "methods": {
         "Dense-Only": {
           "n_queries": 500,
@@ -281,13 +353,37 @@
           "recall@10": 0.77,
           "mrr": 0.5525920634920636,
           "expansion_rate": 0.478
+        },
+        "Query2doc-Dense": {
+          "n_queries": 500,
+          "recall@1": 0.364,
+          "recall@5": 0.556,
+          "recall@10": 0.624,
+          "mrr": 0.4461642857142857,
+          "expansion_rate": 0.0
+        },
+        "Query2doc-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.204,
+          "recall@5": 0.346,
+          "recall@10": 0.4,
+          "mrr": 0.2625492063492062,
+          "expansion_rate": 0.0
+        },
+        "RM3-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.084,
+          "recall@5": 0.196,
+          "recall@10": 0.236,
+          "mrr": 0.1284253968253969,
+          "expansion_rate": 0.0
         }
       }
     },
     {
       "seed": 46,
       "status": "complete",
-      "results_dir": "/home/nlp-07/sqe_experiment/results/seed46",
+      "results_dir": "results/seed46",
       "methods": {
         "Dense-Only": {
           "n_queries": 500,
@@ -349,13 +445,37 @@
           "recall@10": 0.774,
           "mrr": 0.5917674603174604,
           "expansion_rate": 0.494
+        },
+        "Query2doc-Dense": {
+          "n_queries": 500,
+          "recall@1": 0.402,
+          "recall@5": 0.628,
+          "recall@10": 0.688,
+          "mrr": 0.4934269841269841,
+          "expansion_rate": 0.0
+        },
+        "Query2doc-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.21,
+          "recall@5": 0.344,
+          "recall@10": 0.392,
+          "mrr": 0.2697460317460318,
+          "expansion_rate": 0.0
+        },
+        "RM3-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.072,
+          "recall@5": 0.174,
+          "recall@10": 0.216,
+          "mrr": 0.11389841269841272,
+          "expansion_rate": 0.0
         }
       }
     },
     {
       "seed": 47,
       "status": "complete",
-      "results_dir": "/home/nlp-07/sqe_experiment/results/seed47",
+      "results_dir": "results/seed47",
       "methods": {
         "Dense-Only": {
           "n_queries": 500,
@@ -417,13 +537,37 @@
           "recall@10": 0.744,
           "mrr": 0.5069412698412699,
           "expansion_rate": 0.488
+        },
+        "Query2doc-Dense": {
+          "n_queries": 500,
+          "recall@1": 0.336,
+          "recall@5": 0.55,
+          "recall@10": 0.63,
+          "mrr": 0.4299833333333333,
+          "expansion_rate": 0.0
+        },
+        "Query2doc-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.172,
+          "recall@5": 0.31,
+          "recall@10": 0.346,
+          "mrr": 0.23164285714285712,
+          "expansion_rate": 0.0
+        },
+        "RM3-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.082,
+          "recall@5": 0.19,
+          "recall@10": 0.226,
+          "mrr": 0.12676031746031755,
+          "expansion_rate": 0.0
         }
       }
     },
     {
       "seed": 48,
       "status": "complete",
-      "results_dir": "/home/nlp-07/sqe_experiment/results/seed48",
+      "results_dir": "results/seed48",
       "methods": {
         "Dense-Only": {
           "n_queries": 500,
@@ -485,13 +629,37 @@
           "recall@10": 0.742,
           "mrr": 0.5351674603174602,
           "expansion_rate": 0.512
+        },
+        "Query2doc-Dense": {
+          "n_queries": 500,
+          "recall@1": 0.386,
+          "recall@5": 0.626,
+          "recall@10": 0.694,
+          "mrr": 0.49028015873015884,
+          "expansion_rate": 0.0
+        },
+        "Query2doc-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.234,
+          "recall@5": 0.36,
+          "recall@10": 0.436,
+          "mrr": 0.2950880952380951,
+          "expansion_rate": 0.0
+        },
+        "RM3-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.08,
+          "recall@5": 0.176,
+          "recall@10": 0.22,
+          "mrr": 0.12001666666666672,
+          "expansion_rate": 0.0
         }
       }
     },
     {
       "seed": 49,
       "status": "complete",
-      "results_dir": "/home/nlp-07/sqe_experiment/results/seed49",
+      "results_dir": "results/seed49",
       "methods": {
         "Dense-Only": {
           "n_queries": 500,
@@ -553,6 +721,30 @@
           "recall@10": 0.718,
           "mrr": 0.5266666666666665,
           "expansion_rate": 0.484
+        },
+        "Query2doc-Dense": {
+          "n_queries": 500,
+          "recall@1": 0.368,
+          "recall@5": 0.594,
+          "recall@10": 0.634,
+          "mrr": 0.46267539682539693,
+          "expansion_rate": 0.0
+        },
+        "Query2doc-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.198,
+          "recall@5": 0.338,
+          "recall@10": 0.398,
+          "mrr": 0.25975873015873013,
+          "expansion_rate": 0.0
+        },
+        "RM3-BM25": {
+          "n_queries": 500,
+          "recall@1": 0.06,
+          "recall@5": 0.152,
+          "recall@10": 0.19,
+          "mrr": 0.09998174603174606,
+          "expansion_rate": 0.0
         }
       }
     }
@@ -655,6 +847,45 @@
       "mrr_std": 0.030761786901486683,
       "expansion_rate_mean": 0.48225,
       "expansion_rate_std": 0.020960847856352154
+    },
+    "Query2doc-Dense": {
+      "n_seeds": 8,
+      "recall@1_mean": 0.37875000000000003,
+      "recall@1_std": 0.03136763573220925,
+      "recall@5_mean": 0.5982500000000001,
+      "recall@5_std": 0.03900824088757215,
+      "recall@10_mean": 0.6635,
+      "recall@10_std": 0.035306818443063194,
+      "mrr_mean": 0.47217539682539683,
+      "mrr_std": 0.03255558023240868,
+      "expansion_rate_mean": 0.0,
+      "expansion_rate_std": 0.0
+    },
+    "Query2doc-BM25": {
+      "n_seeds": 8,
+      "recall@1_mean": 0.202,
+      "recall@1_std": 0.017501020378415492,
+      "recall@5_mean": 0.34275,
+      "recall@5_std": 0.014616526849524032,
+      "recall@10_mean": 0.39975,
+      "recall@10_std": 0.02551050203907627,
+      "mrr_mean": 0.26278601190476186,
+      "mrr_std": 0.017534207643987252,
+      "expansion_rate_mean": 0.0,
+      "expansion_rate_std": 0.0
+    },
+    "RM3-BM25": {
+      "n_seeds": 8,
+      "recall@1_mean": 0.078,
+      "recall@1_std": 0.008417668492946421,
+      "recall@5_mean": 0.183,
+      "recall@5_std": 0.015820420799893868,
+      "recall@10_mean": 0.224,
+      "recall@10_std": 0.016492422502470638,
+      "mrr_mean": 0.12126646825396831,
+      "mrr_std": 0.0103396756536744,
+      "expansion_rate_mean": 0.0,
+      "expansion_rate_std": 0.0
     }
   },
   "warning": ""

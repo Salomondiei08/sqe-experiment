@@ -58,12 +58,11 @@ rebuilt indices (4,000 queries over SWE-smith agent steps), \sqe{} reaches
 69.4\% Recall@5 while expanding 48\% of queries; in a token-measured rerun it
 uses 55\% fewer LLM tokens than always-on expansion. However, its gain over plain dense retrieval is small
 ($+0.9$ points, 95\% CI $[+0.1, +1.7]$, not significant after Holm correction),
-Recall@1 drops, and it is statistically indistinguishable from a \emph{random}
-gate at a similar budget.
-An oracle analysis explains why: expansion helps only 5.3\% of queries and
-hurts 4.2\%, so even a perfect gate gains at most 5.3 points. We release all
-memory stores, per-method summaries, and verification scripts, and argue that
-the open problem is deciding which queries to expand.
+Recall@1 drops, and the fixed top-1 gate shows no reliable gain over a
+\emph{random} gate at a similar budget.
+In an oracle analysis, expansion helps only 5.3\% of queries and hurts
+4.2\%, so a perfect gate for this policy gains at most 5.3 points. We release
+the memory stores, per-method summaries, and analysis scripts.
 \end{abstract}
 
 \section{Introduction}
@@ -111,11 +110,10 @@ an oracle-gate upper bound. Most of our findings are negative.
   \item We run a controlled multi-seed study with an \emph{executed}
   random-gating baseline at a similar expansion rate and provider-measured token
   costs (\cref{sec:results}).
-  \item We show that the top-1-score gate does not beat a random gate, and use an
-  oracle-gate analysis to bound what any gate could achieve in this setting
-  (\cref{sec:gate}).
-  \item We release seeds, summaries, paired tests, and verification scripts so
-  that every number in this paper can be recomputed (\cref{sec:repro}).
+  \item We compare the fixed top-1 gate with random selection and use an
+  oracle to bound gains from gating this expansion policy (\cref{sec:gate}).
+  \item We provide per-seed summaries, paired tests, and analysis scripts
+  (\cref{sec:repro}).
 \end{enumerate}
 
 \section{Related Work}
@@ -135,8 +133,8 @@ to the query~\cite{wang2023query2doc}. EAR expands and reranks candidate
 queries~\cite{chuang2023ear}, and HyQE ranks contexts with hypothetical query
 embeddings~\cite{zhou2024hyqe}. Later analysis shows that hypothetical-document
 gains can partly reflect knowledge leakage from the generator~\cite{yoon2025hypothetical}.
-\sqe{} differs in its expansion unit (execution traces); we do not compare
-against Query2doc or pseudo-relevance feedback.
+We compare trace expansion with Query2doc and RM3-style pseudo-relevance
+feedback~\cite{abduljaleel2004umass}.
 
 \paragraph{Selective expansion and query performance prediction.}
 Deciding per query whether to expand is an old idea. Query clarity predicts
@@ -144,8 +142,9 @@ retrieval quality without relevance labels~\cite{cronentownsend2002predicting},
 and was used to apply pseudo-relevance feedback only where it is expected to
 help~\cite{cronentownsend2004selective}. \citet{amati2004difficulty} found that
 query-difficulty predictors make expansion more robust when applied
-selectively. \sqe{}'s gate is the simplest such predictor, a raw top-1 cosine
-score, and we do not compare it with established predictors. Adaptive retrieval
+selectively. \sqe{} gates on the raw top-1 cosine score. We also test
+predictors that use multiple retrieval scores, including a dense adaptation
+of score magnitude and variance (SMV)~\cite{tao2014smv}. Adaptive retrieval
 for LLMs makes a similar decision: Self-RAG learns when to
 retrieve~\cite{asai2024selfrag}, Adaptive-RAG routes questions by predicted
 complexity~\cite{jeong2024adaptiverag}, and FLARE retrieves when generation
@@ -223,9 +222,17 @@ replaces the gate with seeded random decisions at a comparable rate. The random
 gate is the main control: it separates the value of \emph{expanding some
 queries} from the value of \emph{choosing which ones}.
 
+Query2doc generates one pseudo-document per query with Qwen3.6-35B-A3B
+and four examples from another seed. Examples exclude the current query's
+source task, but their tasks can occur in the evaluated memory store.
+Query2doc-Dense concatenates the query and pseudo-document, while
+Query2doc-BM25 repeats the query five times before appending the document.
+Our RM3-BM25 implementation takes ten feedback documents and ten expansion
+terms, then gives the original query and feedback terms equal weight.
+
 \paragraph{Metrics and inference.} We report Recall@$\{1,5,10\}$ and
 provider-reported tokens and latency. Uncertainty uses a two-sided paired
-bootstrap over query rows, with Holm correction across the six baseline
+bootstrap over query rows, with Holm correction across the nine baseline
 contrasts. The intervals pool queries across seeds, so we treat them as
 descriptive (\cref{sec:limits}).
 
@@ -234,7 +241,7 @@ descriptive (\cref{sec:limits}).
 
 \begin{table}[t]
   \caption{Retrieval over 8 resampled memory stores (mean $\pm$ std over
-  seeds, \%). \sqe{} expands 48.2\% of queries on average; the random gate
+  seeds using sample standard deviation, \%). \sqe{} expands 48.2\% of queries on average; the random gate
   expands 45.9\%.}
   \label{tab:multiseed}
   \centering
@@ -244,7 +251,7 @@ descriptive (\cref{sec:limits}).
 
 \begin{table}[t]
   \caption{Paired bootstrap of \sqe{} minus each baseline, Recall@5 points,
-  pooled over 4,000 query rows. $p$ is two-sided; Holm $p$ corrects for the six
+  pooled over 4,000 query rows. $p$ is two-sided; Holm $p$ corrects for the nine
   contrasts. $p=0.000$ denotes $p<0.001$.}
   \label{tab:paired}
   \centering
@@ -262,18 +269,24 @@ expanded lists widens the candidate set but disturbs the top position.
 \Cref{fig:multiseed} shows that the seed-to-seed spread ($\pm$2.7 points) is
 three times larger than the method effect.
 
-\paragraph{The gate does not beat a random gate.}
+\paragraph{Query2doc and RM3 trail dense retrieval.}
+Query2doc-Dense reaches 59.8\% Recall@5, versus 68.5\% for Dense-Only.
+Query2doc-BM25 reaches 34.3\%, a 4.1-point gain over BM25-Only.
+RM3-BM25 reaches 18.3\%, an 11.9-point drop from BM25-Only. All three
+expansion baselines trail \sqe{} at Recall@5 (\cref{tab:paired}).
+
+\paragraph{The fixed top-1 gate shows no reliable gain over a random gate.}
 Against Random-Gated-Expansion at a similar budget, \sqe{} gains $+0.5$
 points with CI $[-0.2,+1.1]$. Against Always-Expand the difference is $+0.1$
 $[-0.4,+0.7]$. Expanding about half of the queries recovers nearly all of
-the benefit of expanding every query, but \emph{which} half matters little.
+the benefit of expanding every query in this comparison.
 
 \paragraph{Selectivity is still a large cost saving.}
 \Cref{fig:cost} plots measured tokens (seed 42 rerun) against Recall@5. \sqe{} uses 405
 tokens and 2.8\,s per query versus 899 tokens and 5.4\,s for Always-Expand
 (\cref{tab:tokens}, appendix), with equal Recall@5. Dense-Only uses no LLM
 tokens and has about the same Recall@5 as either. Trace-only expansion is the
-worst operating point: it is expensive and loses 4.7 points to dense retrieval,
+weakest of the methods in the token-measured rerun: it is expensive and loses 4.7 points to dense retrieval,
 so hypothetical traces help only when fused with paraphrases and the original
 query.
 
@@ -281,7 +294,7 @@ query.
   \centering
   \includegraphics[width=\columnwidth]{multiseed_recall5.pdf}
   \caption{Recall@5 per seed (dots) and 8-seed mean (bar). The dashed line is
-  the Dense-Only mean. Seed variance dominates every expansion effect.}
+  the Dense-Only mean. This figure shows the original probe and gate ablations.}
   \label{fig:multiseed}
 \end{figure}
 
@@ -294,7 +307,7 @@ query.
   \label{fig:cost}
 \end{figure}
 
-\section{Why the Gate Fails}
+\section{What the Gate Can Predict}
 \label{sec:gate}
 
 \paragraph{Low confidence marks hard queries.}
@@ -313,7 +326,20 @@ gives $+0.6$ points over dense retrieval with CI $[-0.1,+1.3]$
 (\cref{tab:loso}, appendix), and BM25-agreement gate variants do
 not close the gap (\cref{tab:variants}, appendix).
 
-\paragraph{There is little headroom for any gate.}
+\paragraph{Exploratory query-performance predictors.}
+For each held-out seed, we tuned each of seven gate features on the other
+seeds after removing rows whose source tasks occurred among the held-out
+queries. Gate outcomes reuse the executed Dense-Only and Always-Expand
+rankings. At a mean expansion rate of 32.7\%, the SMV gate gained 1.1
+Recall@5 points over the expected recall of a random gate at the same budget,
+with a positive difference in all eight seeds. The two-sided seedwise sign
+test gives nominal $p=0.008$ and Bonferroni-adjusted $p=0.055$ across the
+seven features. The overlapping seed stores limit what this exploratory test
+can establish. Excluding the 39 rows whose recomputed dense top ten
+differed from the archived rankings retains the rounded 1.1-point gain and
+all eight positive seed differences.
+
+\paragraph{The oracle bounds gains for this expansion policy.}
 To bound what a better gate could achieve, we combine executed Dense-Only and
 Always-Expand rows on the held-out half of each seed. An oracle that expands
 exactly the queries that expansion helps would reach 73.5\% Recall@5, against
@@ -374,7 +400,9 @@ Code, paper sources, and per-seed summaries are at
 evaluation pairs, and result artifacts are at
 \url{https://huggingface.co/datasets/TheReinventGuy/sqe-experiment}.
 \texttt{scripts/07\_verify\_experiment.py} recomputes all metrics from result
-files and checks that each table matches its declared source. Every figure in
+files for the original seed-42 experiment. Scripts 09 and 11 regenerate
+the multi-seed tables, and script 48 reproduces the exploratory gate analysis.
+Every figure in
 this version is produced by \texttt{make\_figures.py} in the repository directly from
 the released JSON, except \cref{fig:overview}, which is an illustration.
 The upstream dataset revision was not pinned for the completed runs.
@@ -383,12 +411,13 @@ The upstream dataset revision was not pinned for the completed runs.
 \label{sec:conclusion}
 
 Selective query-side expansion halves the generation cost of always-on
-expansion for agent-memory retrieval with no loss in Recall@5. But in our
-setting the selection itself is no better than chance, the gain over dense
-retrieval is under one point, and an oracle bound shows little room for any
-scalar gate. We conclude that the open problem is predicting \emph{which}
-queries expansion will fix, and that future work should evaluate learned gates
-against random-budget controls and measure downstream agent success.
+expansion for agent-memory retrieval with similar Recall@5. The fixed
+top-1 gate shows no reliable gain over random selection, and SQE improves on
+dense retrieval by under one point. The exploratory SMV result suggests a
+small gain from a richer score feature. The oracle bounds the gains available
+from choosing when to apply this expansion policy. Future work should
+evaluate learned gates against matched random budgets and measure downstream
+agent success.
 
 \section*{Impact Statement}
 This work studies retrieval for software-engineering agents. Better memory

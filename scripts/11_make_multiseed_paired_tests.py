@@ -1,5 +1,5 @@
 """
-Paired bootstrap tests over completed fixed-memory SQE retrieval seeds.
+Paired bootstrap tests over completed SQE retrieval seeds.
 
 The script reads executed detailed JSONL files only. It aligns methods within
 each completed seed by row order and computes paired Recall@5 deltas for
@@ -20,6 +20,10 @@ BASELINES = {
     "Random-Gated-Expansion": "random_budget_detailed.jsonl",
     "Paraphrases-Only": "paraphrases_only_detailed.jsonl",
     "HyDE-Traces-Only": "traces_only_detailed.jsonl",
+    # Standard expansion baselines from 49_run_expansion_baselines.py (skipped if absent).
+    "Query2doc-Dense": "query2doc_dense_detailed.jsonl",
+    "Query2doc-BM25": "query2doc_bm25_detailed.jsonl",
+    "RM3-BM25": "rm3_bm25_detailed.jsonl",
 }
 
 
@@ -137,6 +141,10 @@ def collect_pairs(root, seeds, baseline_file, seed_family):
                     f"Query mismatch for seed {seed} row {idx}: "
                     f"{sel_qid} vs {base_qid}"
                 )
+            sel_target = sel_row.get("target_id") or sel_row.get("target_episode_id")
+            base_target = base_row.get("target_id") or base_row.get("target_episode_id")
+            if sel_target != base_target:
+                raise ValueError(f"Target mismatch for seed {seed} query {sel_qid}")
             pairs.append((seed, idx, sel_row, base_row))
     return pairs
 

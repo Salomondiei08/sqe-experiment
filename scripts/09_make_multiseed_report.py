@@ -24,6 +24,13 @@ METHOD_FILES = {
 }
 
 
+OPTIONAL_METHOD_FILES = {
+    "Query2doc-Dense": "query2doc_dense_detailed.jsonl",
+    "Query2doc-BM25": "query2doc_bm25_detailed.jsonl",
+    "RM3-BM25": "rm3_bm25_detailed.jsonl",
+}
+
+
 def read_jsonl(path):
     rows = []
     with open(path) as f:
@@ -108,7 +115,7 @@ def discover_seed_dir(root, seed, seed_family):
 def completed_methods(results_dir):
     return {
         method: results_dir / filename
-        for method, filename in METHOD_FILES.items()
+        for method, filename in (METHOD_FILES | OPTIONAL_METHOD_FILES).items()
         if (results_dir / filename).exists()
     }
 
@@ -116,6 +123,7 @@ def completed_methods(results_dir):
 def write_latex_table(path, aggregate):
     methods = [
         "Dense-Only",
+        "BM25-Only",
         "Hybrid-RRF",
         "Always-Expand",
         "Random-Gated-Expansion",
@@ -127,7 +135,7 @@ def write_latex_table(path, aggregate):
         r"Method & Seeds & Recall@1 & Recall@5 & Recall@10 \\",
         r"\midrule",
     ]
-    for method in methods:
+    for method in methods + [name for name in OPTIONAL_METHOD_FILES if name in aggregate]:
         item = aggregate.get(method, {})
         n = item.get("n_seeds", 0)
         lines.append(
@@ -164,7 +172,7 @@ def main(args):
         )
 
     aggregate = {}
-    for method in METHOD_FILES:
+    for method in METHOD_FILES | OPTIONAL_METHOD_FILES:
         completed = [
             report["methods"][method]
             for report in seed_reports
