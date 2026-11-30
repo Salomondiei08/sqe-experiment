@@ -12,8 +12,9 @@ repository root.
 
 - `multiseed/` - eight-seed reports, paired tests, and win/loss analysis.
 - `expansion_baselines/` - per-seed Query2doc and RM3-style BM25 summaries.
-  Per-query rankings, generation token counts, and example IDs are archived
-  in `~/sqe_runs/baselines_v2` on server9.
+  Per-query rankings, generation token counts, and example IDs are released
+  in [the Hugging Face dataset](https://huggingface.co/datasets/TheReinventGuy/sqe-experiment/tree/main/results)
+  and archived in `~/sqe_runs/baselines_v2` on server9.
 - `gate_calibration/` - gate diagnostics and held-out threshold checks.
 - `tokenmeasured_seed42/` - measured token and latency reruns.
 
@@ -23,11 +24,10 @@ this public code release.
 
 ## Recompute the preprint's eight-seed analyses
 
-For each seed 42–49, stage the original detailed JSONL files from
+For each seed 42–49, stage the detailed JSONL files from
 `results/results_500_memory_seed<seed>` in the Hugging Face dataset checkout
-and the three new detailed JSONL files under the same
-`<combined-run-root>/results/seed<seed>` directory. Script 49 produces the
-new files. It uses examples from the next seed, wrapping from 49 to 42.
+under `<combined-run-root>/results/seed<seed>`. Script 49 produces the
+three additional expansion baselines. It uses examples from the next seed, wrapping from 49 to 42.
 Use `--only_rm3` to refresh RM3 in an existing baseline output directory
 using the rebuilt index without calling an LLM.
 
