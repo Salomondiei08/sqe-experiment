@@ -13,9 +13,9 @@
 
 </div>
 
-> **TL;DR** Expanding only low-confidence queries halves the cost of LLM query
-> expansion for agent memory with no loss in Recall@5, but the confidence gate
-> picks queries no better than chance. Gating, not expansion, is the open problem.
+SQE uses 55% fewer generation tokens than always-on expansion in the seed-42
+cost rerun. Its fixed gate shows a small, uncertain gain over random selection
+across eight resampled stores.
 
 <p align="center"><img src="paper/preprint/figures/method_overview.png" width="860" alt="SQE retrieval flow"></p>
 
@@ -34,25 +34,33 @@ Eight resampled memory stores with rebuilt indices, 500 queries each
 | Method | Recall@1 | Recall@5 | Recall@10 | Expanded |
 | --- | ---: | ---: | ---: | ---: |
 | Dense-Only | **45.5** | 68.5 | 74.2 | 0 |
+| BM25-Only | 16.9 | 30.1 | 34.5 | 0 |
 | Hybrid-RRF | 32.5 | 63.5 | 71.8 | 0 |
+| Paraphrases-Only | 44.5 | 68.2 | 74.1 | 100 |
+| HyDE-Traces-Only | 34.4 | 63.8 | 71.2 | 100 |
 | Always-Expand | 39.8 | 69.2 | **75.9** | 100 |
 | Random-Gated-Expansion | 42.6 | 68.9 | 75.0 | 45.9 |
 | **SQE (ours)** | 44.5 | **69.4** | 75.3 | 48.2 |
+| Query2doc-Dense | 37.9 | 59.8 | 66.3 | 100 |
+| Query2doc-BM25 | 20.2 | 34.3 | 40.0 | 100 |
+| RM3-style BM25 | 7.8 | 18.3 | 22.4 | 100 |
 
-**What this shows**
+SQE gains 0.9 Recall@5 points over dense retrieval. The two-sided
+95% interval is [+0.1, +1.7] points and the Holm-adjusted p-value is 0.092
+across nine contrasts. Recall@1 falls from 45.5% to 44.5%. The fixed
+gate gains 0.5 points over the executed random gate at a similar budget,
+with a 95% interval of [−0.2, +1.1].
 
-1. **A small gain over dense retrieval at Recall@5, a loss at Recall@1.** The
-   paired difference is +0.9 points (95% CI [+0.1, +1.7]); Recall@1 falls from
-   45.5% to 44.5%. Seed-to-seed spread (±2.7 points) is three times the method effect.
-2. **The gate is no better than random.** Against Random-Gated-Expansion at a
-   similar budget, SQE gains +0.5 points (CI [−0.2, +1.1], p = 0.085).
-3. **Selectivity still saves cost.** SQE uses 405 LLM tokens and 2.8 s per query
-   versus 899 tokens and 5.4 s for Always-Expand (−55% tokens), at equal Recall@5.
-4. **Little headroom for any gate.** An oracle gate reaches 73.5% Recall@5 against
-   68.2% for dense retrieval: expansion helps 5.3% of queries and hurts 4.2%.
+Query2doc improves BM25 by 4.1 points at Recall@5. The dense Query2doc
+adaptation and RM3-style BM25 trail plain dense retrieval. In the
+exploratory replay, SMV gains 1.1 points over expected random selection
+at the same budget, with an adjusted sign-test p-value of 0.055 across
+seven gate features.
 
 The [project page](https://salomondiei08.github.io/sqe-experiment/) has the
-interactive per-seed view, paired tests, and all figures.
+threshold explorer, per-seed comparisons, and figures. The
+[analysis](docs/audits/PREPRINT_REVIEW.md) covers uncertainty and the remaining
+evidence gaps.
 
 ## Reproduce and verify
 
@@ -100,8 +108,8 @@ baseline and query-performance predictor analyses.
   human-audit packet is prepared but unlabeled.
 - Only the exact source step counts as relevant, so Recall@k may understate all methods.
 - Retrieval metrics only: downstream agent Pass@1 is not measured.
-- Seeds share about 30% of their memories, so pooled intervals are likely too
-  narrow; no multiplicity correction is applied.
+- Seeds share about 30% of their memories. Holm correction addresses the
+  nine contrasts. Dependence across the stores still limits inference.
 - One embedder (bge-m3), one generator (Qwen3.6-35B-A3B), one trace source, one memory size.
 
 ## Citation
