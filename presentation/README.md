@@ -7,7 +7,8 @@
   as the record of what was presented.
 
 
-Open `sqe_conference_slides.html` in a browser.
+Open `sqe_preprint_slides.html` for the current 17-slide talk. It includes
+the eight-seed Query2doc and RM3 baselines and the exploratory SMV result.
 
 Controls:
 - Right arrow, space, or `Next`: advance
@@ -15,6 +16,6 @@ Controls:
 - `Home`: first slide
 - `End`: last slide
 
-Speaker notes are in `sqe_conference_speaker_notes.md`.
+Speaker notes for the original conference talk are in `sqe_conference_speaker_notes.md`.
 
 The deck uses only verified retrieval results from the local SQE experiment artifacts. It does not claim downstream Pass@1 results or human-audited labels.

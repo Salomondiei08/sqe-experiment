@@ -10,6 +10,10 @@ Preprint on selective query expansion for software-agent memory.
 
 ## Done
 
+- Audited the retrieval results and source-task sensitivity in
+  `docs/audits/PREPRINT_REVIEW.md`. Updated the current slide deck and
+  rebuilt the arXiv package from the two-column preprint.
+
 - Completed Query2doc-Dense, Query2doc-BM25, and the corrected RM3-BM25
   run for seeds 42–49 on server9. The per-query rankings and generation
   metadata are in `~/sqe_runs/baselines_v2`.
@@ -26,10 +30,10 @@ Pass@1 evaluation remain open research questions.
 
 ## Blockers
 
-The resampled stores overlap, which limits confirmatory inference.
+Human relevance labels and verified downstream agent results remain open.
 
 ## Last Verified
 
 2026-11-30. Checked all 12,000 new rankings against the per-seed metrics
-and query identities, reproduced the eight-seed gate analysis, and compiled
-the preprint.
+and query identities, reproduced the gate analysis, compiled the preprint and
+the upload ZIP, and checked the active deck at desktop and mobile widths.

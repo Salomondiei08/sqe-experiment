@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Rebuilt the arXiv package from the two-column preprint, added a
+  source-task sensitivity analysis, and updated the current talk deck.
+
 - Added eight-seed Query2doc and RM3-style BM25 results, Holm-adjusted paired
   tests across nine contrasts, and exploratory SMV gate analysis to the preprint.
 

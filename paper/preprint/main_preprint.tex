@@ -206,7 +206,8 @@ observation); steps under 100 characters are dropped. A memory store holds
 16,500 steps, take 5,000 as the store, rebuild both indices, and sample 500
 evaluation targets from the store. The stores are therefore resampled, not
 disjoint: two stores share about 30\% of their steps, and the 4,000 targets
-contain 3,527 distinct steps. For each target, an LLM that sees the step writes
+contain 3,577 distinct episode IDs and 3,527 distinct target texts. For each
+target, an LLM that sees the step writes
 one question meant to identify it, and is told not to copy identifiers, error
 codes, or variable names. Exactly one stored step counts as relevant per query,
 so sibling steps from the same trajectory count as misses.
@@ -282,10 +283,11 @@ $[-0.4,+0.7]$. Expanding about half of the queries recovers nearly all of
 the benefit of expanding every query in this comparison.
 
 \paragraph{Selectivity is still a large cost saving.}
-\Cref{fig:cost} plots measured tokens (seed 42 rerun) against Recall@5. \sqe{} uses 405
-tokens and 2.8\,s per query versus 899 tokens and 5.4\,s for Always-Expand
-(\cref{tab:tokens}, appendix), with equal Recall@5. Dense-Only uses no LLM
-tokens and has about the same Recall@5 as either. Trace-only expansion is the
+\Cref{fig:cost} pairs the eight-seed Recall@5 means with costs from the seed
+42 token-measured rerun. \sqe{} uses 405 tokens and 2.8\,s per query versus
+899 tokens and 5.4\,s for Always-Expand (\cref{tab:tokens}, appendix). The
+archived recalls are 69.4\% and 69.2\%, respectively. Dense-Only uses no
+LLM tokens and reaches 68.5\% Recall@5. Trace-only expansion is the
 weakest of the methods in the token-measured rerun: it is expensive and loses 4.7 points to dense retrieval,
 so hypothetical traces help only when fused with paraphrases and the original
 query.
@@ -345,8 +347,8 @@ Always-Expand rows on the held-out half of each seed. An oracle that expands
 exactly the queries that expansion helps would reach 73.5\% Recall@5, against
 68.2\% for dense retrieval (\cref{fig:headroom}). Expansion helps 5.3\% of
 queries and hurts 4.2\%; the remaining 90\% have the same outcome either way.
-With helpful and harmful cases this balanced and this rare, a scalar
-confidence score has little signal to exploit.
+The rare changes keep the absolute gain small even under perfect selection.
+The prediction target is whether expansion changes the outcome for a given query.
 
 \begin{figure}[t]
   \centering
