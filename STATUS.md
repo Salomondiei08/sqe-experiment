@@ -10,6 +10,10 @@ Preprint on selective query expansion for software-agent memory.
 
 ## Done
 
+- Published the refreshed site through GitHub Pages from commit `87ecc74`.
+  Run `46339209341` succeeded. The live homepage, scripts, styles, slides,
+  data exports, and PDF matched the local release by SHA-256.
+
 - Refreshed the project homepage with a threshold replay, all 11 retrieval
   methods, nine paired contrasts, and the updated paper. Aligned the method
   captions with the seven lists recorded in archived retrieval runs.
@@ -29,10 +33,13 @@ Preprint on selective query expansion for software-agent memory.
 
 ## Next Steps
 
-The preprint is ready for local review. The human audit and downstream
-Pass@1 evaluation remain open research questions.
+Publish the staged Hugging Face dataset update at commit `551e5cb` once
+write access is refreshed. The human audit and downstream Pass@1 evaluation
+remain open research questions.
 
 ## Blockers
+
+Hugging Face rejected the expired write credential.
 
 Human relevance labels and verified downstream agent results remain open.
 
