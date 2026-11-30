@@ -274,3 +274,19 @@ figcaption b { color: var(--ink); font-family: var(--head); }
   /* SVG text is in viewBox units and shrinks with the figure: scale it back up on phones */
   .chart text, .chart .label, .chart .axis-title { font-size: 19px; }
 }
+
+/* Figure 1 flow diagram (inline SVG). Teal = expansion path, amber = the gate. */
+.flow { padding: 18px 16px 10px; background: var(--bg); border: 1px solid var(--rule); border-radius: var(--radius); overflow-x: auto; }
+.flow svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.flow .node { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.flow .node-exp { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.5; }
+.flow .node-fuse { fill: var(--bg); stroke: var(--ink); stroke-width: 2; }
+.flow .gate { fill: var(--bg); stroke: var(--amber); stroke-width: 2; }
+.flow .gate-sub { fill: var(--amber-ink); font-weight: 600; }
+.flow .edge { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.flow .edge-exp { stroke: var(--teal); }
+.flow .arrowhead { fill: context-stroke; }
+.flow .n-title { font: 600 15px var(--head); fill: var(--ink); }
+.flow .n-sub { font: 400 12.5px var(--head); fill: var(--muted); }
+.flow .e-label { font: 500 12.5px var(--head); fill: var(--muted); }
+.flow .e-exp { fill: var(--teal); font-weight: 600; }
